@@ -10,6 +10,7 @@
       --bg: #f8fafc;
       --card: #ffffff;
       --border: #e2e8f0;
+      --surface: #f1f5f9;
       --text: #0f172a;
       --muted: #64748b;
       --accent: #2563eb;
@@ -20,6 +21,17 @@
       --radius: 14px;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
     }
+    body[data-theme="dark"] {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --surface: #16203a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -29,10 +41,33 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 64px;
+      transition: background-color .25s ease, color .25s ease;
     }
     .app { width: 100%; max-width: 960px; }
-    header { text-align: center; margin-bottom: 28px; }
+
+    /* ---------------- Top bar ---------------- */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid; place-items: center;
+      transition: border-color .2s, transform .1s, background .2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn:active { transform: scale(.94); }
+
+    header { text-align: center; margin-bottom: 24px; }
     header h1 {
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 700;
@@ -45,31 +80,182 @@
       font-size: 0.95rem;
       max-width: 600px;
       margin: 0 auto;
+      line-height: 1.5;
     }
+
+    /* ---------------- Dashboard ---------------- */
+    .dashboard { margin-bottom: 24px; }
+    .dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .dash-head h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 2px 4px;
+      transition: color .2s;
+    }
+    .link-btn:hover { color: var(--danger); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: background .25s, border-color .25s;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--accent);
+      opacity: .85;
+    }
+    .stat-card.green::after { background: var(--success); }
+    .stat-card.amber::after { background: var(--warning); }
+    .stat-card.violet::after { background: #8b5cf6; }
+    .stat-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-sub {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 700px) { .charts { grid-template-columns: 1fr; } }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: background .25s, border-color .25s;
+    }
+    .chart-card h4 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .chart-body { min-height: 60px; }
+    .chart-empty { color: var(--muted); font-size: .82rem; padding: 10px 0; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: .8rem;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label {
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      transition: width .9s cubic-bezier(.22, 1, .36, 1);
+    }
+    .bar-fill.excellent { background: linear-gradient(90deg, #34d399, #10b981); }
+    .bar-fill.good      { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+    .bar-fill.fair      { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .bar-fill.poor      { background: linear-gradient(90deg, #f87171, #ef4444); }
+    .bar-fill.plat      { background: linear-gradient(90deg, var(--accent), #8b5cf6); }
+    .bar-value {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* ---------------- Input card ---------------- */
     .input-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      transition: background .25s, border-color .25s;
     }
     .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .input-row input {
+    .input-row input[type="text"] {
       flex: 1 1 240px;
       padding: 14px 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      background: #fff;
+      transition: border-color .2s, box-shadow .2s, background .25s, color .25s;
+      background: var(--card);
+      color: var(--text);
     }
-    .input-row input:focus {
+    .input-row input[type="text"]::placeholder { color: var(--muted); }
+    .input-row input[type="text"]:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
-    .input-row button {
+    .input-row button.primary {
       padding: 14px 28px;
       background: var(--accent);
       color: #fff;
@@ -78,24 +264,24 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      transition: background .2s, transform .1s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       white-space: nowrap;
     }
-    .input-row button:hover:not(:disabled) { background: var(--accent-hover); }
-    .input-row button:active:not(:disabled) { transform: scale(0.98); }
-    .input-row button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .input-row button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .input-row button.primary:active:not(:disabled) { transform: scale(0.98); }
+    .input-row button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .spinner {
-      width: 18px;
-      height: 18px;
+      width: 18px; height: 18px;
       border: 2.5px solid rgba(255, 255, 255, 0.3);
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
     .status {
       margin-top: 12px;
       font-size: 0.88rem;
@@ -107,6 +293,107 @@
     .status.error { color: var(--danger); }
     .status.success { color: var(--success); }
     .status.loading { color: var(--muted); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: .78rem;
+      cursor: pointer;
+      transition: all .18s ease;
+      font-family: inherit;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(37, 99, 235, .07);
+      border-style: solid;
+    }
+    .chip.active { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------------- Settings ---------------- */
+    .settings { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .settings summary {
+      cursor: pointer;
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 600;
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .settings summary::-webkit-details-marker { display: none; }
+    .settings summary:hover { color: var(--accent); }
+    .settings-body {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .settings-body input {
+      flex: 1 1 200px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: .82rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .settings-body input:focus { border-color: var(--accent); }
+    .settings-body button {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+      font-family: inherit;
+    }
+    .settings-body button:hover { border-color: var(--accent); color: var(--accent); }
+    .settings-hint { width: 100%; font-size: .72rem; color: var(--muted); }
+
+    /* ---------------- Toolbar ---------------- */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar[hidden] { display: none; }
+    .toolbar .result-count {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-right: auto;
+      font-weight: 600;
+    }
+    .toolbar select,
+    .toolbar button {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: .8rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .2s, color .2s;
+    }
+    .toolbar select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------------- Results ---------------- */
     .results { display: flex; flex-direction: column; gap: 16px; }
     .result-card {
       background: var(--card);
@@ -114,26 +401,29 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 20px 22px;
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.35s ease backwards;
+      transition: background .25s, border-color .25s, transform .2s;
     }
+    .result-card:hover { transform: translateY(-1px); border-color: var(--accent); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .platform-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .platform-header h3 { font-size: 1.15rem; font-weight: 700; }
+    .platform-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .platform-header h3 { font-size: 1.1rem; font-weight: 700; }
+
     .badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -142,6 +432,42 @@
     .badge.good { background: #dbeafe; color: #1e40af; }
     .badge.fair { background: #fef3c7; color: #92400e; }
     .badge.poor { background: #fee2e2; color: #991b1b; }
+    body[data-theme="dark"] .badge.excellent { background: #064e3b; color: #6ee7b7; }
+    body[data-theme="dark"] .badge.good { background: #1e3a8a; color: #93c5fd; }
+    body[data-theme="dark"] .badge.fair { background: #78350f; color: #fcd34d; }
+    body[data-theme="dark"] .badge.poor { background: #7f1d1d; color: #fca5a5; }
+
+    .score-ring {
+      position: relative;
+      width: 56px; height: 56px;
+      flex-shrink: 0;
+    }
+    .score-ring svg {
+      width: 100%; height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-bg { fill: none; stroke: var(--surface); stroke-width: 5; }
+    .ring-fill {
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.1s cubic-bezier(.22, 1, .36, 1);
+    }
+    .ring-fill.excellent { stroke: #10b981; }
+    .ring-fill.good { stroke: #3b82f6; }
+    .ring-fill.fair { stroke: #f59e0b; }
+    .ring-fill.poor { stroke: #ef4444; }
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
     .reason {
       color: var(--muted);
       font-size: 0.92rem;
@@ -155,9 +481,10 @@
       font-size: 0.85rem;
     }
     .meta-item {
-      background: #f1f5f9;
+      background: var(--surface);
       border-radius: 8px;
       padding: 8px 12px;
+      transition: background .25s;
     }
     .meta-item .label {
       color: var(--muted);
@@ -166,14 +493,16 @@
       letter-spacing: 0.05em;
       margin-bottom: 2px;
     }
-    .meta-item .value { font-weight: 600; color: var(--text); }
+    .meta-item .value { font-weight: 600; color: var(--text); line-height: 1.4; }
+
     .empty-state {
       text-align: center;
-      padding: 60px 20px;
+      padding: 50px 20px;
       color: var(--muted);
     }
     .empty-state .icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
     .empty-state p { font-size: 0.95rem; }
+
     .error-panel {
       background: #fef2f2;
       border: 1px solid #fecaca;
@@ -181,13 +510,18 @@
       padding: 20px;
       color: #991b1b;
     }
+    body[data-theme="dark"] .error-panel {
+      background: #2a1216;
+      border-color: #7f1d1d;
+      color: #fca5a5;
+    }
     .error-panel h4 { margin-bottom: 6px; font-size: 0.95rem; }
     .error-panel p { font-size: 0.88rem; line-height: 1.5; margin-bottom: 10px; }
     .error-panel details { margin-top: 10px; }
     .error-panel summary {
       cursor: pointer;
       font-size: 0.82rem;
-      color: #7f1d1d;
+      color: inherit;
       font-weight: 600;
       user-select: none;
     }
@@ -199,20 +533,68 @@
       border-radius: 8px;
       font-size: 0.75rem;
       line-height: 1.45;
-      overflow-x: auto;
+      overflow: auto;
       max-height: 260px;
-      overflow-y: auto;
       white-space: pre-wrap;
       word-break: break-word;
     }
+
     .skeleton {
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
       border-radius: 8px;
     }
+    body[data-theme="dark"] .skeleton {
+      background: linear-gradient(90deg, #1e293b 25%, #273449 50%, #1e293b 75%);
+      background-size: 200% 100%;
+    }
     @keyframes shimmer { to { background-position: -200% 0; } }
     .skeleton-card { height: 160px; border-radius: var(--radius); }
+
+    /* ---------------- History ---------------- */
+    .history-card {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      transition: background .25s, border-color .25s;
+    }
+    .history-card[hidden] { display: none; }
+    .history-card h4 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .history-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ---------------- Toast ---------------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 90px);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s;
+      pointer-events: none;
+      z-index: 200;
+      box-shadow: 0 8px 28px rgba(0,0,0,.3);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
     footer {
       margin-top: 40px;
       text-align: center;
@@ -220,19 +602,69 @@
       color: var(--muted);
       line-height: 1.6;
     }
+
     @media (max-width: 480px) {
-      .input-row button { width: 100%; justify-content: center; }
+      .input-row button.primary { width: 100%; justify-content: center; }
       .result-card { padding: 16px; }
+      .bar-row { grid-template-columns: 62px 1fr 30px; font-size: .75rem; }
+      .toolbar .result-count { width: 100%; }
     }
   </style>
 </head>
-<body>
+<body data-theme="light">
   <div class="app">
+    <div class="topbar">
+      <button class="icon-btn" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    </div>
+
     <header>
       <h1>Where to sell <span>it</span>?</h1>
       <p>Enter a product name and Gemini will recommend the best marketplaces and channels to sell it.</p>
     </header>
 
+    <!-- ================= DASHBOARD ================= -->
+    <section class="dashboard" aria-label="Your selling insights">
+      <div class="dash-head">
+        <h2>Your insights</h2>
+        <button class="link-btn" id="resetStats">Reset stats</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Analyses</div>
+          <div class="stat-value" id="statAnalyses">0</div>
+          <div class="stat-sub" id="statAnalysesSub">no searches yet</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Products</div>
+          <div class="stat-value" id="statProducts">0</div>
+          <div class="stat-sub">unique items analyzed</div>
+        </div>
+        <div class="stat-card violet">
+          <div class="stat-label">Platforms</div>
+          <div class="stat-value" id="statPlatforms">0</div>
+          <div class="stat-sub" id="statPlatformsSub">channels discovered</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Avg. match</div>
+          <div class="stat-value" id="statAvg">—</div>
+          <div class="stat-sub" id="statAvgSub">quality score</div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h4>Match quality distribution</h4>
+          <div class="chart-body" id="scoreChart"></div>
+        </div>
+        <div class="chart-card">
+          <h4>Top platforms</h4>
+          <div class="chart-body" id="platformChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INPUT ================= -->
     <div class="input-card">
       <div class="input-row">
         <input
@@ -242,14 +674,54 @@
           autocomplete="off"
           maxlength="200"
         />
-        <button id="analyzeBtn">
+        <button class="primary" id="analyzeBtn">
           <span id="btnIcon">✨</span>
           <span id="btnText">Analyze</span>
         </button>
       </div>
+
+      <div class="chips" id="sampleChips">
+        <button class="chip" data-sample="Handmade soy candles">🕯️ Handmade soy candles</button>
+        <button class="chip" data-sample="Vintage leather jacket">🧥 Vintage leather jacket</button>
+        <button class="chip" data-sample="Mechanical keyboard">⌨️ Mechanical keyboard</button>
+        <button class="chip" data-sample="Digital art prints">🎨 Digital art prints</button>
+        <button class="chip" data-sample="Limited edition sneakers">👟 Limited edition sneakers</button>
+        <button class="chip" data-sample="Handmade ceramic pottery">🏺 Ceramic pottery</button>
+      </div>
+
       <div class="status" id="status"></div>
+
+      <details class="settings">
+        <summary>⚙️ API key settings</summary>
+        <div class="settings-body">
+          <input type="password" id="keyInput" placeholder="Paste your own Gemini API key…" autocomplete="off" />
+          <button id="saveKey">Save</button>
+          <button id="resetKey">Use default</button>
+          <span class="settings-hint">Stored only in your browser's localStorage. Never sent anywhere else.</span>
+        </div>
+      </details>
     </div>
 
+    <!-- ================= TOOLBAR ================= -->
+    <div class="toolbar" id="toolbar" hidden>
+      <span class="result-count" id="resultCount"></span>
+      <select id="sortSelect" aria-label="Sort results">
+        <option value="score">Sort: Best match</option>
+        <option value="platform">Sort: Platform A–Z</option>
+      </select>
+      <select id="filterSelect" aria-label="Filter results">
+        <option value="all">Filter: All</option>
+        <option value="Excellent">Excellent only</option>
+        <option value="Good">Good only</option>
+        <option value="Fair">Fair only</option>
+        <option value="Poor">Poor only</option>
+      </select>
+      <button id="copyBtn" title="Copy as text">📋 Copy</button>
+      <button id="exportJson" title="Download JSON">⬇ JSON</button>
+      <button id="exportCsv" title="Download CSV">⬇ CSV</button>
+    </div>
+
+    <!-- ================= RESULTS ================= -->
     <div class="results" id="results">
       <div class="empty-state">
         <div class="icon">🛍️</div>
@@ -257,17 +729,28 @@
       </div>
     </div>
 
+    <!-- ================= HISTORY ================= -->
+    <section class="history-card" id="historySection" hidden>
+      <h4>Recent searches</h4>
+      <div class="history-chips" id="historyChips"></div>
+    </section>
+
     <footer>
       Powered by Gemini API · Results are AI-generated recommendations, not financial advice.
     </footer>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     // =========================================================================
     // CONFIG
     // =========================================================================
-    const API_KEY = 'AQ.Ab8RN6KF2RoFMtKrTZDwFq4fay9C2Z_Y5bO5JccN4-4XOcw5fA';
+    const DEFAULT_API_KEY = 'AQ.Ab8RN6KF2RoFMtKrTZDwFq4fay9C2Z_Y5bO5JccN4-4XOcw5fA';
     const MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    const STORE_KEY = 'wts_stats_v1';
+    const KEY_STORE = 'wts_api_key';
+    const THEME_STORE = 'wts_theme';
 
     const RESPONSE_SCHEMA = {
       type: 'object',
@@ -295,12 +778,62 @@
     // =========================================================================
     // DOM
     // =========================================================================
-    const inputEl    = document.getElementById('productInput');
-    const analyzeBtn = document.getElementById('analyzeBtn');
-    const btnText    = document.getElementById('btnText');
-    const btnIcon    = document.getElementById('btnIcon');
-    const statusEl   = document.getElementById('status');
-    const resultsEl  = document.getElementById('results');
+    const inputEl       = document.getElementById('productInput');
+    const analyzeBtn    = document.getElementById('analyzeBtn');
+    const btnText       = document.getElementById('btnText');
+    const btnIcon       = document.getElementById('btnIcon');
+    const statusEl      = document.getElementById('status');
+    const resultsEl     = document.getElementById('results');
+    const toolbarEl     = document.getElementById('toolbar');
+    const sortSelect    = document.getElementById('sortSelect');
+    const filterSelect  = document.getElementById('filterSelect');
+    const resultCountEl = document.getElementById('resultCount');
+    const toastEl       = document.getElementById('toast');
+    const themeToggle   = document.getElementById('themeToggle');
+    const historySection= document.getElementById('historySection');
+    const historyChips  = document.getElementById('historyChips');
+    const scoreChartEl  = document.getElementById('scoreChart');
+    const platformChartEl = document.getElementById('platformChart');
+    const keyInput      = document.getElementById('keyInput');
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let currentResults = [];   // last successful recommendation list
+    let currentProduct = '';   // product those results belong to
+    let busy = false;
+
+    const defaultStats = () => ({
+      totalAnalyses: 0,
+      products: {},                       // normalized name -> count
+      platformCounts: {},                 // platform name -> count
+      scoreCounts: { Excellent: 0, Good: 0, Fair: 0, Poor: 0 },
+      history: []                         // [{ product, ts, n }] newest first
+    });
+    let stats = defaultStats();
+
+    // =========================================================================
+    // STORAGE
+    // =========================================================================
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        stats = { ...defaultStats(), ...p };
+        stats.scoreCounts = { ...defaultStats().scoreCounts, ...(p.scoreCounts || {}) };
+        stats.products = p.products || {};
+        stats.platformCounts = p.platformCounts || {};
+        stats.history = Array.isArray(p.history) ? p.history : [];
+      } catch (_) { stats = defaultStats(); }
+    }
+    function saveStats() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(stats)); } catch (_) {}
+    }
+    function getApiKey() {
+      try { return localStorage.getItem(KEY_STORE) || DEFAULT_API_KEY; }
+      catch (_) { return DEFAULT_API_KEY; }
+    }
 
     // =========================================================================
     // PROMPT
@@ -325,20 +858,23 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     // =========================================================================
     // JSON EXTRACTION (robust)
     // =========================================================================
+    function normalizeScore(s) {
+      const v = String(s || '').trim().toLowerCase();
+      if (v.includes('excellent')) return 'Excellent';
+      if (v.includes('good')) return 'Good';
+      if (v.includes('poor')) return 'Poor';
+      return 'Fair';
+    }
+
     function parseJsonResponse(text) {
       let s = String(text || '').trim();
       if (!s) throw new Error('Empty response text');
 
-      // Strip markdown code fences if present
       s = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
 
-      // 1. Try direct parse
       let parsed;
-      try {
-        parsed = JSON.parse(s);
-      } catch (_) { /* fall through */ }
+      try { parsed = JSON.parse(s); } catch (_) { /* fall through */ }
 
-      // 2. Try object slice { ... }
       if (parsed === undefined) {
         const start = s.indexOf('{');
         const end = s.lastIndexOf('}');
@@ -347,7 +883,6 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         }
       }
 
-      // 3. Try array slice [ ... ]
       if (parsed === undefined) {
         const aStart = s.indexOf('[');
         const aEnd = s.lastIndexOf(']');
@@ -356,22 +891,17 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         }
       }
 
-      if (parsed === undefined) {
-        throw new Error('Could not extract JSON from model output');
-      }
-
+      if (parsed === undefined) throw new Error('Could not extract JSON from model output');
       if (Array.isArray(parsed)) parsed = { recommendations: parsed };
-
       if (!parsed || !Array.isArray(parsed.recommendations)) {
         throw new Error('JSON is missing "recommendations" array');
       }
 
-      // Normalize
       parsed.recommendations = parsed.recommendations
         .filter(r => r && typeof r === 'object')
         .map(r => ({
           platform:   String(r.platform   || 'Unknown'),
-          matchScore: String(r.matchScore || 'Fair'),
+          matchScore: normalizeScore(r.matchScore),
           reason:     String(r.reason     || ''),
           audience:   String(r.audience   || ''),
           fees:       String(r.fees       || ''),
@@ -383,7 +913,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     // =========================================================================
-    // SINGLE API CALL
+    // API CALL
     // =========================================================================
     async function callGeminiOnce(productName, model, useSchema) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -404,7 +934,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-goog-api-key': API_KEY
+          'x-goog-api-key': getApiKey()
         },
         body: JSON.stringify(body)
       });
@@ -433,7 +963,6 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
 
       const candidate = data?.candidates?.[0];
       const finishReason = candidate?.finishReason || 'unknown';
-
       const parts = candidate?.content?.parts || [];
       const text = parts.map(p => p.text || '').join('').trim();
 
@@ -451,9 +980,6 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       return { text, finishReason, raw: rawText };
     }
 
-    // =========================================================================
-    // MAIN CALL (with multi-model + multi-config fallback)
-    // =========================================================================
     let lastDebugRaw = '';
 
     async function callGemini(productName) {
@@ -486,12 +1012,21 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     // =========================================================================
     // UI HELPERS
     // =========================================================================
+    let toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+    }
+
     function setStatus(message, type = '') {
       statusEl.textContent = message;
       statusEl.className = 'status' + (type ? ' ' + type : '');
     }
 
     function setLoading(isLoading) {
+      busy = isLoading;
       analyzeBtn.disabled = isLoading;
       inputEl.disabled = isLoading;
 
@@ -511,7 +1046,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       }
     }
 
-    function scoreBadgeClass(score) {
+    function scoreClass(score) {
       switch (String(score).toLowerCase()) {
         case 'excellent': return 'excellent';
         case 'good':      return 'good';
@@ -530,6 +1065,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     function renderSkeletons() {
+      toolbarEl.hidden = true;
       resultsEl.innerHTML = '';
       for (let i = 0; i < 3; i++) {
         const sk = document.createElement('div');
@@ -538,10 +1074,152 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       }
     }
 
-    function renderResults(recommendations) {
-      resultsEl.innerHTML = '';
+    // =========================================================================
+    // STATISTICS
+    // =========================================================================
+    function recordAnalysis(product, recs) {
+      const key = product.trim().toLowerCase();
 
-      if (!recommendations.length) {
+      stats.totalAnalyses += 1;
+      stats.products[key] = (stats.products[key] || 0) + 1;
+
+      recs.forEach(r => {
+        stats.platformCounts[r.platform] = (stats.platformCounts[r.platform] || 0) + 1;
+        const s = normalizeScore(r.matchScore);
+        stats.scoreCounts[s] = (stats.scoreCounts[s] || 0) + 1;
+      });
+
+      stats.history = stats.history.filter(h => h.product.trim().toLowerCase() !== key);
+      stats.history.unshift({ product: product.trim(), ts: Date.now(), n: recs.length });
+      stats.history = stats.history.slice(0, 12);
+
+      saveStats();
+    }
+
+    function avgQuality() {
+      const w = { Excellent: 100, Good: 75, Fair: 50, Poor: 22 };
+      let sum = 0, n = 0;
+      for (const k in stats.scoreCounts) {
+        sum += (stats.scoreCounts[k] || 0) * (w[k] || 0);
+        n += stats.scoreCounts[k] || 0;
+      }
+      return n ? Math.round(sum / n) : 0;
+    }
+
+    function renderDashboard() {
+      const uniqueProducts = Object.keys(stats.products).length;
+      const platformEntries = Object.entries(stats.platformCounts).sort((a, b) => b[1] - a[1]);
+      const totalRecs = Object.values(stats.scoreCounts).reduce((a, b) => a + b, 0);
+
+      document.getElementById('statAnalyses').textContent = stats.totalAnalyses;
+      document.getElementById('statAnalysesSub').textContent =
+        stats.totalAnalyses === 0 ? 'no searches yet'
+        : stats.totalAnalyses === 1 ? '1 search performed'
+        : `${stats.totalAnalyses} searches performed`;
+
+      document.getElementById('statProducts').textContent = uniqueProducts;
+      document.getElementById('statPlatforms').textContent = platformEntries.length;
+      document.getElementById('statPlatformsSub').textContent =
+        platformEntries.length ? `top: ${platformEntries[0][0]}` : 'channels discovered';
+
+      const avg = avgQuality();
+      document.getElementById('statAvg').textContent = totalRecs ? avg + '%' : '—';
+      document.getElementById('statAvgSub').textContent =
+        totalRecs ? `across ${totalRecs} recommendations` : 'quality score';
+
+      renderScoreChart(totalRecs);
+      renderPlatformChart(platformEntries);
+    }
+
+    function renderScoreChart(total) {
+      const order = ['Excellent', 'Good', 'Fair', 'Poor'];
+      const max = Math.max(1, ...order.map(k => stats.scoreCounts[k] || 0));
+
+      if (!total) {
+        scoreChartEl.innerHTML = '<p class="chart-empty">Run an analysis to see your match quality breakdown.</p>';
+        return;
+      }
+
+      scoreChartEl.innerHTML = order.map(k => {
+        const v = stats.scoreCounts[k] || 0;
+        const width = (v / max) * 100;
+        return `
+          <div class="bar-row">
+            <span class="bar-label">${k}</span>
+            <div class="bar-track"><div class="bar-fill ${k.toLowerCase()}" data-w="${width}"></div></div>
+            <span class="bar-value">${v}</span>
+          </div>`;
+      }).join('');
+
+      requestAnimationFrame(() => {
+        scoreChartEl.querySelectorAll('.bar-fill').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
+      });
+    }
+
+    function renderPlatformChart(entries) {
+      if (!entries.length) {
+        platformChartEl.innerHTML = '<p class="chart-empty">No platforms discovered yet.</p>';
+        return;
+      }
+      const top = entries.slice(0, 6);
+      const max = Math.max(1, ...top.map(e => e[1]));
+
+      platformChartEl.innerHTML = top.map(([name, count]) => {
+        const width = (count / max) * 100;
+        return `
+          <div class="bar-row">
+            <span class="bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+            <div class="bar-track"><div class="bar-fill plat" data-w="${width}"></div></div>
+            <span class="bar-value">${count}</span>
+          </div>`;
+      }).join('');
+
+      requestAnimationFrame(() => {
+        platformChartEl.querySelectorAll('.bar-fill').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
+      });
+    }
+
+    function renderHistory() {
+      if (!stats.history.length) {
+        historySection.hidden = true;
+        return;
+      }
+      historySection.hidden = false;
+      historyChips.innerHTML = stats.history.slice(0, 10).map(h =>
+        `<button class="chip" data-history="${escapeHtml(h.product)}" title="${h.n} recommendations">
+           ${escapeHtml(h.product)}
+         </button>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // RESULTS RENDERING
+    // =========================================================================
+    const SCORE_RANK = { Excellent: 4, Good: 3, Fair: 2, Poor: 1 };
+    const SCORE_PCT  = { excellent: 95, good: 75, fair: 50, poor: 22 };
+
+    function getVisibleResults() {
+      let list = currentResults.slice();
+      const filter = filterSelect.value;
+      if (filter !== 'all') list = list.filter(r => r.matchScore === filter);
+
+      if (sortSelect.value === 'platform') {
+        list.sort((a, b) => a.platform.localeCompare(b.platform));
+      } else {
+        list.sort((a, b) => (SCORE_RANK[b.matchScore] || 0) - (SCORE_RANK[a.matchScore] || 0));
+      }
+      return list;
+    }
+
+    function renderResults() {
+      resultsEl.innerHTML = '';
+      toolbarEl.hidden = currentResults.length === 0;
+
+      if (!currentResults.length) {
         resultsEl.innerHTML = `
           <div class="empty-state">
             <div class="icon">🤔</div>
@@ -550,16 +1228,46 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         return;
       }
 
-      recommendations.forEach((rec, idx) => {
+      const visible = getVisibleResults();
+      resultCountEl.textContent = `Showing ${visible.length} of ${currentResults.length}`;
+
+      if (!visible.length) {
+        resultsEl.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🔍</div>
+            <p>No results match this filter. Try “All”.</p>
+          </div>`;
+        return;
+      }
+
+      const R = 25;
+      const CIRC = 2 * Math.PI * R;
+
+      visible.forEach((rec, idx) => {
         const card = document.createElement('div');
         card.className = 'result-card';
         card.style.animationDelay = `${idx * 0.05}s`;
-        const badgeClass = scoreBadgeClass(rec.matchScore);
+
+        const cls = scoreClass(rec.matchScore);
+        const pct = SCORE_PCT[cls] ?? 50;
+        const offset = CIRC * (1 - pct / 100);
 
         card.innerHTML = `
           <div class="platform-header">
-            <h3>${escapeHtml(rec.platform)}</h3>
-            <span class="badge ${badgeClass}">${escapeHtml(rec.matchScore)}</span>
+            <div class="platform-title">
+              <h3>${escapeHtml(rec.platform)}</h3>
+              <span class="badge ${cls}">${escapeHtml(rec.matchScore)}</span>
+            </div>
+            <div class="score-ring" title="Match strength: ${pct}%">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <circle class="ring-bg" cx="30" cy="30" r="${R}"></circle>
+                <circle class="ring-fill ${cls}" cx="30" cy="30" r="${R}"
+                        stroke-dasharray="${CIRC.toFixed(2)}"
+                        stroke-dashoffset="${CIRC.toFixed(2)}"
+                        data-offset="${offset.toFixed(2)}"></circle>
+              </svg>
+              <span class="ring-text">${pct}%</span>
+            </div>
           </div>
           <p class="reason">${escapeHtml(rec.reason)}</p>
           <div class="meta-grid">
@@ -583,9 +1291,17 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         `;
         resultsEl.appendChild(card);
       });
+
+      // Animate the rings after they're in the DOM
+      requestAnimationFrame(() => {
+        resultsEl.querySelectorAll('.ring-fill').forEach(el => {
+          el.style.strokeDashoffset = el.dataset.offset;
+        });
+      });
     }
 
     function renderError(message, details, raw) {
+      toolbarEl.hidden = true;
       resultsEl.innerHTML = '';
       const panel = document.createElement('div');
       panel.className = 'error-panel';
@@ -608,9 +1324,83 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     // =========================================================================
+    // EXPORT
+    // =========================================================================
+    function download(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function safeFilename(s) {
+      return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'results';
+    }
+
+    function buildTextSummary() {
+      const lines = [`Where to sell: ${currentProduct}`, `Generated: ${new Date().toLocaleString()}`, ''];
+      getVisibleResults().forEach((r, i) => {
+        lines.push(`${i + 1}. ${r.platform} — ${r.matchScore}`);
+        if (r.reason) lines.push(`   ${r.reason}`);
+        if (r.audience) lines.push(`   Audience: ${r.audience}`);
+        if (r.fees) lines.push(`   Fees: ${r.fees}`);
+        if (r.bestFor) lines.push(`   Best for: ${r.bestFor}`);
+        if (r.tip) lines.push(`   Tip: ${r.tip}`);
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+
+    function exportJson() {
+      const data = {
+        product: currentProduct,
+        generatedAt: new Date().toISOString(),
+        recommendations: getVisibleResults()
+      };
+      download(`${safeFilename(currentProduct)}.json`, JSON.stringify(data, null, 2), 'application/json');
+      toast('JSON downloaded');
+    }
+
+    function exportCsv() {
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const rows = [['Platform', 'Match', 'Reason', 'Audience', 'Fees', 'BestFor', 'Tip'].map(q).join(',')];
+      getVisibleResults().forEach(r => {
+        rows.push([r.platform, r.matchScore, r.reason, r.audience, r.fees, r.bestFor, r.tip].map(q).join(','));
+      });
+      download(`${safeFilename(currentProduct)}.csv`, rows.join('\r\n'), 'text/csv;charset=utf-8');
+      toast('CSV downloaded');
+    }
+
+    async function copySummary() {
+      const text = buildTextSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('Copied to clipboard');
+      } catch (_) {
+        // Fallback for insecure contexts
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('Copied to clipboard'); }
+        catch (e) { toast('Copy failed — select and copy manually'); }
+        ta.remove();
+      }
+    }
+
+    // =========================================================================
     // MAIN HANDLER
     // =========================================================================
     async function handleAnalyze() {
+      if (busy) return;
+
       const productName = inputEl.value.trim();
       if (!productName) {
         setStatus('Please enter a product name.', 'error');
@@ -624,10 +1414,21 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
 
       try {
         const recommendations = await callGemini(productName);
-        renderResults(recommendations);
+
+        currentResults = recommendations;
+        currentProduct = productName;
+        filterSelect.value = 'all';
+        sortSelect.value = 'score';
+
+        recordAnalysis(productName, recommendations);
+        renderDashboard();
+        renderHistory();
+        renderResults();
+
         setStatus(`Found ${recommendations.length} selling channels for “${productName}”.`, 'success');
       } catch (err) {
         console.error('Gemini failed:', err);
+        currentResults = [];
         renderError(
           err.message || 'Something went wrong. Please try again.',
           err.details || [],
@@ -640,15 +1441,102 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     // =========================================================================
+    // THEME
+    // =========================================================================
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      themeToggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      try { localStorage.setItem(THEME_STORE, theme); } catch (_) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_STORE); } catch (_) {}
+      if (saved) return applyTheme(saved);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
     // EVENTS
     // =========================================================================
     analyzeBtn.addEventListener('click', handleAnalyze);
+
     inputEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
         handleAnalyze();
       }
     });
+
+    // Ctrl/Cmd + Enter anywhere
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        handleAnalyze();
+      }
+    });
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    sortSelect.addEventListener('change', renderResults);
+    filterSelect.addEventListener('change', renderResults);
+
+    document.getElementById('copyBtn').addEventListener('click', copySummary);
+    document.getElementById('exportJson').addEventListener('click', exportJson);
+    document.getElementById('exportCsv').addEventListener('click', exportCsv);
+
+    // Sample chips
+    document.getElementById('sampleChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-sample]');
+      if (!chip || busy) return;
+      inputEl.value = chip.dataset.sample;
+      handleAnalyze();
+    });
+
+    // History chips
+    historyChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-history]');
+      if (!chip || busy) return;
+      inputEl.value = chip.dataset.history;
+      handleAnalyze();
+    });
+
+    // Reset stats
+    document.getElementById('resetStats').addEventListener('click', () => {
+      if (!confirm('Reset all statistics and search history? This cannot be undone.')) return;
+      stats = defaultStats();
+      saveStats();
+      renderDashboard();
+      renderHistory();
+      toast('Statistics reset');
+    });
+
+    // API key settings
+    document.getElementById('saveKey').addEventListener('click', () => {
+      const v = keyInput.value.trim();
+      if (!v) { toast('Enter a key first'); return; }
+      try { localStorage.setItem(KEY_STORE, v); } catch (_) {}
+      keyInput.value = '';
+      toast('API key saved locally');
+    });
+
+    document.getElementById('resetKey').addEventListener('click', () => {
+      try { localStorage.removeItem(KEY_STORE); } catch (_) {}
+      keyInput.value = '';
+      toast('Reverted to default key');
+    });
+
+    // =========================================================================
+    // BOOT
+    // =========================================================================
+    initTheme();
+    loadStats();
+    renderDashboard();
+    renderHistory();
     window.addEventListener('load', () => inputEl.focus());
   </script>
 </body>
