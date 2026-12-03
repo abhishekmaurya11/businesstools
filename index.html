@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-adsense-account" content="ca-pub-9892746526732199">
-  <title>Best Places to Sell · Gemini AI</title>
+  <title>Best Places to Sell · Gemini AI · MBA Toolkit</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -18,6 +18,7 @@
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
+      --violet: #8b5cf6;
       --radius: 14px;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
     }
@@ -44,15 +45,10 @@
       padding: 20px 16px 64px;
       transition: background-color .25s ease, color .25s ease;
     }
-    .app { width: 100%; max-width: 960px; }
+    .app { width: 100%; max-width: 980px; }
 
     /* ---------------- Top bar ---------------- */
-    .topbar {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
+    .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
     .icon-btn {
       width: 38px; height: 38px;
       border-radius: 10px;
@@ -78,7 +74,7 @@
     header p {
       color: var(--muted);
       font-size: 0.95rem;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       line-height: 1.5;
     }
@@ -86,35 +82,24 @@
     /* ---------------- Dashboard ---------------- */
     .dashboard { margin-bottom: 24px; }
     .dash-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding: 0 2px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; padding: 0 2px;
     }
     .dash-head h2 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
+      font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); font-weight: 700;
     }
     .link-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.75rem;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      padding: 2px 4px;
-      transition: color .2s;
+      background: none; border: none; color: var(--muted);
+      font-size: 0.75rem; cursor: pointer; text-decoration: underline;
+      text-underline-offset: 2px; padding: 2px 4px; transition: color .2s;
+      font-family: inherit;
     }
     .link-btn:hover { color: var(--danger); }
 
     .stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -129,126 +114,71 @@
       transition: background .25s, border-color .25s;
     }
     .stat-card::after {
-      content: '';
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 3px;
-      background: var(--accent);
-      opacity: .85;
+      content: ''; position: absolute; inset: 0 auto 0 0;
+      width: 3px; background: var(--accent); opacity: .85;
     }
     .stat-card.green::after { background: var(--success); }
     .stat-card.amber::after { background: var(--warning); }
-    .stat-card.violet::after { background: #8b5cf6; }
+    .stat-card.violet::after { background: var(--violet); }
+    .stat-card.pink::after { background: #ec4899; }
+    .stat-card.teal::after { background: #14b8a6; }
     .stat-label {
-      font-size: .7rem;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); margin-bottom: 6px; font-weight: 600;
     }
     .stat-value {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.1; font-variant-numeric: tabular-nums;
     }
     .stat-sub {
-      font-size: .72rem;
-      color: var(--muted);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: .72rem; color: var(--muted); margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .charts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 700px) { .charts { grid-template-columns: 1fr; } }
 
     .chart-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
       transition: background .25s, border-color .25s;
     }
     .chart-card h4 {
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 14px;
+      font-size: .72rem; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); font-weight: 700; margin-bottom: 14px;
     }
     .chart-body { min-height: 60px; }
     .chart-empty { color: var(--muted); font-size: .82rem; padding: 10px 0; }
 
     .bar-row {
-      display: grid;
-      grid-template-columns: 76px 1fr 34px;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: .8rem;
+      display: grid; grid-template-columns: 76px 1fr 34px;
+      align-items: center; gap: 10px; margin-bottom: 10px; font-size: .8rem;
     }
     .bar-row:last-child { margin-bottom: 0; }
-    .bar-label {
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bar-track {
-      height: 8px;
-      background: var(--surface);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0;
-      border-radius: 999px;
-      transition: width .9s cubic-bezier(.22, 1, .36, 1);
-    }
+    .bar-label { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; border-radius: 999px; transition: width .9s cubic-bezier(.22, 1, .36, 1); }
     .bar-fill.excellent { background: linear-gradient(90deg, #34d399, #10b981); }
     .bar-fill.good      { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
     .bar-fill.fair      { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
     .bar-fill.poor      { background: linear-gradient(90deg, #f87171, #ef4444); }
     .bar-fill.plat      { background: linear-gradient(90deg, var(--accent), #8b5cf6); }
-    .bar-value {
-      text-align: right;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
+    .bar-value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
 
     /* ---------------- Input card ---------------- */
     .input-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px;
-      margin-bottom: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 20px; margin-bottom: 20px;
       transition: background .25s, border-color .25s;
     }
     .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .input-row input[type="text"] {
-      flex: 1 1 240px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      outline: none;
+      flex: 1 1 240px; padding: 14px 16px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 1rem; outline: none;
       transition: border-color .2s, box-shadow .2s, background .25s, color .25s;
-      background: var(--card);
-      color: var(--text);
+      background: var(--card); color: var(--text);
     }
     .input-row input[type="text"]::placeholder { color: var(--muted); }
     .input-row input[type="text"]:focus {
@@ -256,19 +186,11 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
     .input-row button.primary {
-      padding: 14px 28px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .2s, transform .1s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
+      padding: 14px 28px; background: var(--accent); color: #fff;
+      border: none; border-radius: 10px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .1s;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      font-family: inherit;
     }
     .input-row button.primary:hover:not(:disabled) { background: var(--accent-hover); }
     .input-row button.primary:active:not(:disabled) { transform: scale(0.98); }
@@ -276,19 +198,14 @@
     .spinner {
       width: 18px; height: 18px;
       border: 2.5px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
+      border-top-color: #fff; border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .status {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      min-height: 1.3em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-top: 12px; font-size: 0.88rem; min-height: 1.3em;
+      display: flex; align-items: center; gap: 8px;
     }
     .status.error { color: var(--danger); }
     .status.success { color: var(--success); }
@@ -296,98 +213,83 @@
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px dashed var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: .78rem;
-      cursor: pointer;
-      transition: all .18s ease;
-      font-family: inherit;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px dashed var(--border); background: transparent;
+      color: var(--muted); font-size: .78rem; cursor: pointer;
+      transition: all .18s ease; font-family: inherit;
     }
     .chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(37, 99, 235, .07);
-      border-style: solid;
+      border-color: var(--accent); color: var(--accent);
+      background: rgba(37, 99, 235, .07); border-style: solid;
     }
-    .chip.active { border-color: var(--accent); color: var(--accent); }
 
     /* ---------------- Settings ---------------- */
     .settings { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
     .settings summary {
-      cursor: pointer;
-      font-size: .78rem;
-      color: var(--muted);
-      font-weight: 600;
-      user-select: none;
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      cursor: pointer; font-size: .78rem; color: var(--muted);
+      font-weight: 600; user-select: none; list-style: none;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .settings summary::-webkit-details-marker { display: none; }
     .settings summary:hover { color: var(--accent); }
-    .settings-body {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      align-items: center;
-    }
+    .settings-body { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
     .settings-body input {
-      flex: 1 1 200px;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: .82rem;
-      outline: none;
-      font-family: inherit;
+      flex: 1 1 200px; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: .82rem; outline: none; font-family: inherit;
     }
     .settings-body input:focus { border-color: var(--accent); }
     .settings-body button {
-      padding: 9px 16px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: .8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .2s;
-      font-family: inherit;
+      padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: .8rem;
+      font-weight: 600; cursor: pointer; transition: .2s; font-family: inherit;
     }
     .settings-body button:hover { border-color: var(--accent); color: var(--accent); }
     .settings-hint { width: 100%; font-size: .72rem; color: var(--muted); }
 
+    /* ---------------- Analysis meta ---------------- */
+    .analysis-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px; box-shadow: var(--shadow);
+    }
+    .am-label {
+      font-size: .68rem; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px;
+    }
+    #amProduct { font-size: .95rem; }
+    .am-right { display: flex; align-items: center; gap: 12px; }
+    .am-time { font-size: .74rem; color: var(--muted); }
+
+    /* ---------------- Tabs ---------------- */
+    .tabs {
+      display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      border: none; background: transparent; color: var(--muted);
+      font: inherit; font-size: .84rem; font-weight: 600;
+      padding: 10px 14px; cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color .2s, border-color .2s; white-space: nowrap;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
     /* ---------------- Toolbar ---------------- */
     .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
       margin-bottom: 14px;
     }
     .toolbar[hidden] { display: none; }
     .toolbar .result-count {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-right: auto;
-      font-weight: 600;
+      font-size: .78rem; color: var(--muted); margin-right: auto; font-weight: 600;
     }
-    .toolbar select,
-    .toolbar button {
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: .8rem;
-      cursor: pointer;
-      font-family: inherit;
+    .toolbar select, .toolbar button {
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: .8rem;
+      cursor: pointer; font-family: inherit;
       transition: border-color .2s, color .2s;
     }
     .toolbar select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -396,12 +298,9 @@
     /* ---------------- Results ---------------- */
     .results { display: flex; flex-direction: column; gap: 16px; }
     .result-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px 22px;
-      animation: fadeIn 0.35s ease backwards;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 20px 22px; animation: fadeIn 0.35s ease backwards;
       transition: background .25s, border-color .25s, transform .2s;
     }
     .result-card:hover { transform: translateY(-1px); border-color: var(--accent); }
@@ -410,23 +309,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .platform-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 10px;
     }
     .platform-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
     .platform-header h3 { font-size: 1.1rem; font-weight: 700; }
 
     .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
     }
     .badge.excellent { background: #d1fae5; color: #065f46; }
     .badge.good { background: #dbeafe; color: #1e40af; }
@@ -437,20 +328,11 @@
     body[data-theme="dark"] .badge.fair { background: #78350f; color: #fcd34d; }
     body[data-theme="dark"] .badge.poor { background: #7f1d1d; color: #fca5a5; }
 
-    .score-ring {
-      position: relative;
-      width: 56px; height: 56px;
-      flex-shrink: 0;
-    }
-    .score-ring svg {
-      width: 100%; height: 100%;
-      transform: rotate(-90deg);
-    }
+    .score-ring { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
+    .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: var(--surface); stroke-width: 5; }
     .ring-fill {
-      fill: none;
-      stroke-width: 5;
-      stroke-linecap: round;
+      fill: none; stroke-width: 5; stroke-linecap: round;
       transition: stroke-dashoffset 1.1s cubic-bezier(.22, 1, .36, 1);
     }
     .ring-fill.excellent { stroke: #10b981; }
@@ -458,92 +340,55 @@
     .ring-fill.fair { stroke: #f59e0b; }
     .ring-fill.poor { stroke: #ef4444; }
     .ring-text {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: .74rem;
-      font-weight: 700;
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; font-size: .74rem; font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .reason {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
-      margin-bottom: 14px;
+      color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 14px;
     }
     .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      font-size: 0.85rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; font-size: 0.85rem;
     }
     .meta-item {
-      background: var(--surface);
-      border-radius: 8px;
-      padding: 8px 12px;
+      background: var(--surface); border-radius: 8px; padding: 8px 12px;
       transition: background .25s;
     }
     .meta-item .label {
-      color: var(--muted);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 2px;
+      color: var(--muted); font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.05em; margin-bottom: 2px;
     }
     .meta-item .value { font-weight: 600; color: var(--text); line-height: 1.4; }
 
-    .empty-state {
-      text-align: center;
-      padding: 50px 20px;
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
     .empty-state .icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
     .empty-state p { font-size: 0.95rem; }
 
     .error-panel {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: var(--radius);
-      padding: 20px;
-      color: #991b1b;
+      background: #fef2f2; border: 1px solid #fecaca;
+      border-radius: var(--radius); padding: 20px; color: #991b1b;
     }
     body[data-theme="dark"] .error-panel {
-      background: #2a1216;
-      border-color: #7f1d1d;
-      color: #fca5a5;
+      background: #2a1216; border-color: #7f1d1d; color: #fca5a5;
     }
     .error-panel h4 { margin-bottom: 6px; font-size: 0.95rem; }
     .error-panel p { font-size: 0.88rem; line-height: 1.5; margin-bottom: 10px; }
     .error-panel details { margin-top: 10px; }
     .error-panel summary {
-      cursor: pointer;
-      font-size: 0.82rem;
-      color: inherit;
-      font-weight: 600;
-      user-select: none;
+      cursor: pointer; font-size: 0.82rem; color: inherit;
+      font-weight: 600; user-select: none;
     }
     .error-panel pre {
-      margin-top: 8px;
-      background: #1e293b;
-      color: #e2e8f0;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      line-height: 1.45;
-      overflow: auto;
-      max-height: 260px;
-      white-space: pre-wrap;
-      word-break: break-word;
+      margin-top: 8px; background: #1e293b; color: #e2e8f0;
+      padding: 12px; border-radius: 8px; font-size: 0.75rem; line-height: 1.45;
+      overflow: auto; max-height: 260px; white-space: pre-wrap; word-break: break-word;
     }
 
     .skeleton {
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      border-radius: 8px;
+      background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 8px;
     }
     body[data-theme="dark"] .skeleton {
       background: linear-gradient(90deg, #1e293b 25%, #273449 50%, #1e293b 75%);
@@ -552,55 +397,269 @@
     @keyframes shimmer { to { background-position: -200% 0; } }
     .skeleton-card { height: 160px; border-radius: var(--radius); }
 
+    /* ---------------- Panels / sections ---------------- */
+    .section { margin-bottom: 22px; }
+    .section-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .74rem; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); font-weight: 700; margin-bottom: 10px;
+    }
+    .panel-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+      transition: background .25s, border-color .25s;
+    }
+    .notice {
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 10px; padding: 14px 16px; color: var(--muted);
+      font-size: .84rem; line-height: 1.5;
+    }
+    .exec-summary p { font-size: .92rem; line-height: 1.6; }
+    .cat-chip {
+      display: inline-block; font-size: .7rem; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px;
+      border-radius: 999px; background: rgba(37,99,235,.12); color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .fourp-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    }
+    .fourp-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+      transition: background .25s, border-color .25s;
+    }
+    .fourp-card .fp-icon { font-size: 1.1rem; }
+    .fourp-card h5 {
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+      color: var(--muted); margin: 6px 0 6px; font-weight: 700;
+    }
+    .fourp-card p { font-size: .86rem; line-height: 1.5; }
+
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .swot-grid { grid-template-columns: 1fr; } }
+    .swot-card {
+      border-radius: 12px; padding: 14px 16px;
+      border: 1px solid var(--border); background: var(--card);
+      transition: background .25s, border-color .25s;
+    }
+    .swot-card h5 {
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 6px; font-weight: 700;
+    }
+    .swot-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .swot-card li {
+      font-size: .84rem; line-height: 1.45; padding-left: 14px;
+      position: relative; color: var(--text);
+    }
+    .swot-card li::before {
+      content: ''; position: absolute; left: 2px; top: .55em;
+      width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .55;
+    }
+    .swot-s { border-color: rgba(16,185,129,.45); } .swot-s h5 { color: #10b981; }
+    .swot-w { border-color: rgba(239,68,68,.45); }  .swot-w h5 { color: #ef4444; }
+    .swot-o { border-color: rgba(59,130,246,.45); } .swot-o h5 { color: #3b82f6; }
+    .swot-t { border-color: rgba(245,158,11,.45); } .swot-t h5 { color: #f59e0b; }
+
+    .seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .seg-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+      transition: background .25s, border-color .25s;
+    }
+    .seg-card h5 { font-size: .92rem; margin-bottom: 8px; }
+    .seg-row { font-size: .8rem; line-height: 1.5; margin-bottom: 6px; display: flex; gap: 8px; }
+    .seg-row .k {
+      flex-shrink: 0; width: 96px; color: var(--muted); font-weight: 600;
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px;
+    }
+    .seg-row .v { color: var(--text); }
+
+    .pricing-card { display: grid; grid-template-columns: 190px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 620px) { .pricing-card { grid-template-columns: 1fr; } }
+    .price-hero {
+      background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(139,92,246,.14));
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; text-align: center;
+    }
+    .price-hero .ph-label {
+      font-size: .66rem; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); font-weight: 700; margin-bottom: 6px;
+    }
+    .price-hero .ph-value {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2;
+    }
+    .price-hero .ph-strategy {
+      display: inline-block; margin-top: 8px; font-size: .7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em; padding: 3px 10px;
+      border-radius: 999px; background: var(--accent); color: #fff;
+    }
+    .pricing-body p { font-size: .87rem; line-height: 1.55; margin-bottom: 8px; }
+    .pricing-body .tactic {
+      font-size: .82rem; color: var(--muted); background: var(--surface);
+      border-radius: 8px; padding: 8px 12px; line-height: 1.45;
+    }
+
+    /* ---------------- SVG charts ---------------- */
+    .chart-svg { width: 100%; height: auto; display: block; color: var(--text); }
+
+    /* ---------------- Calculator ---------------- */
+    .econ-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .econ-item {
+      background: var(--surface); border-radius: 10px; padding: 10px 12px;
+      transition: background .25s;
+    }
+    .econ-item .l {
+      font-size: .66rem; text-transform: uppercase; letter-spacing: .06em;
+      color: var(--muted); font-weight: 700; margin-bottom: 3px;
+    }
+    .econ-item .v { font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
+    .calc-field { margin-bottom: 14px; }
+    .cf-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 6px;
+    }
+    .cf-head label { font-size: .8rem; font-weight: 600; color: var(--muted); }
+    .cf-head input[type="number"] {
+      width: 100px; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font: inherit; font-size: .82rem; text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .cf-head input[type="number"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .calc-field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .currency-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+      font-size: .78rem; color: var(--muted); font-weight: 600;
+    }
+    .currency-row select {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-family: inherit; font-size: .8rem;
+    }
+
+    .health-badge {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .health-good { background: #d1fae5; color: #065f46; }
+    .health-ok   { background: #fef3c7; color: #92400e; }
+    .health-bad  { background: #fee2e2; color: #991b1b; }
+    body[data-theme="dark"] .health-good { background: #064e3b; color: #6ee7b7; }
+    body[data-theme="dark"] .health-ok { background: #78350f; color: #fcd34d; }
+    body[data-theme="dark"] .health-bad { background: #7f1d1d; color: #fca5a5; }
+
+    /* ---------------- GTM ---------------- */
+    .gtm-list { display: flex; flex-direction: column; }
+    .gtm-item {
+      position: relative; padding: 0 0 18px 34px;
+      border-left: 2px solid var(--border); margin-left: 12px;
+    }
+    .gtm-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .gtm-dot {
+      position: absolute; left: -11px; top: 0; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--accent); color: #fff;
+      font-size: .66rem; font-weight: 700; display: grid; place-items: center;
+    }
+    .gtm-item h5 { font-size: .92rem; margin-bottom: 2px; }
+    .gtm-time {
+      font-size: .7rem; color: var(--accent); font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px;
+    }
+    .gtm-item ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .gtm-item li {
+      font-size: .83rem; line-height: 1.45; padding-left: 14px;
+      position: relative; color: var(--text);
+    }
+    .gtm-item li::before {
+      content: '→'; position: absolute; left: 0; color: var(--muted); font-size: .8em; top: .1em;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; transition: background .25s;
+    }
+    .kpi-card .m { font-size: .86rem; font-weight: 700; margin-bottom: 3px; }
+    .kpi-card .t { font-size: .78rem; color: var(--accent); font-weight: 700; margin-bottom: 5px; }
+    .kpi-card .w { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+
+    .risk-list { display: flex; flex-direction: column; gap: 10px; }
+    .risk-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--muted); border-radius: 10px;
+      padding: 12px 14px; transition: background .25s;
+    }
+    .risk-item.high { border-left-color: var(--danger); }
+    .risk-item.medium { border-left-color: var(--warning); }
+    .risk-item.low { border-left-color: var(--success); }
+    .risk-head {
+      display: flex; align-items: center; gap: 8px;
+      justify-content: space-between; margin-bottom: 4px;
+    }
+    .risk-head h5 { font-size: .88rem; }
+    .risk-mitigation { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+    .impact-badge {
+      font-size: .64rem; text-transform: uppercase; letter-spacing: .05em;
+      font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .impact-high { background: #fee2e2; color: #991b1b; }
+    .impact-medium { background: #fef3c7; color: #92400e; }
+    .impact-low { background: #d1fae5; color: #065f46; }
+    body[data-theme="dark"] .impact-high { background: #7f1d1d; color: #fca5a5; }
+    body[data-theme="dark"] .impact-medium { background: #78350f; color: #fcd34d; }
+    body[data-theme="dark"] .impact-low { background: #064e3b; color: #6ee7b7; }
+
+    /* ---------------- Comparison table ---------------- */
+    .table-scroll { overflow-x: auto; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    .cmp-table th {
+      text-align: left; font-size: .66rem; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted); padding: 8px 10px;
+      border-bottom: 1px solid var(--border); cursor: pointer;
+      user-select: none; white-space: nowrap;
+    }
+    .cmp-table th:hover { color: var(--accent); }
+    .cmp-table td {
+      padding: 10px; border-bottom: 1px solid var(--border);
+      vertical-align: top; line-height: 1.4;
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table .sort-arrow { font-size: .8em; opacity: .75; margin-left: 3px; }
+    .fee-cell { font-variant-numeric: tabular-nums; font-weight: 600; }
+
     /* ---------------- History ---------------- */
     .history-card {
-      margin-top: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
+      margin-top: 24px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow);
       transition: background .25s, border-color .25s;
     }
     .history-card[hidden] { display: none; }
     .history-card h4 {
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-size: .72rem; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); font-weight: 700; margin-bottom: 10px;
     }
     .history-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* ---------------- Toast ---------------- */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
+      position: fixed; bottom: 24px; left: 50%;
       transform: translate(-50%, 90px);
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: .85rem;
-      font-weight: 500;
-      opacity: 0;
-      transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s;
-      pointer-events: none;
-      z-index: 200;
-      box-shadow: 0 8px 28px rgba(0,0,0,.3);
-      max-width: 90vw;
-      text-align: center;
+      background: #0f172a; color: #fff; padding: 12px 22px;
+      border-radius: 10px; font-size: .85rem; font-weight: 500;
+      opacity: 0; transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s;
+      pointer-events: none; z-index: 200; box-shadow: 0 8px 28px rgba(0,0,0,.3);
+      max-width: 90vw; text-align: center;
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
     footer {
-      margin-top: 40px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.6;
+      margin-top: 40px; text-align: center; font-size: 0.78rem;
+      color: var(--muted); line-height: 1.6;
     }
 
     @media (max-width: 480px) {
@@ -608,6 +667,7 @@
       .result-card { padding: 16px; }
       .bar-row { grid-template-columns: 62px 1fr 30px; font-size: .75rem; }
       .toolbar .result-count { width: 100%; }
+      .stat-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
     }
   </style>
 </head>
@@ -619,7 +679,7 @@
 
     <header>
       <h1>Where to sell <span>it</span>?</h1>
-      <p>Enter a product name and Gemini will recommend the best marketplaces and channels to sell it.</p>
+      <p>Enter a product and Gemini returns an MBA-grade go-to-market brief: platform picks, 4Ps, SWOT, unit economics, break-even math and a launch plan.</p>
     </header>
 
     <!-- ================= DASHBOARD ================= -->
@@ -649,6 +709,16 @@
           <div class="stat-label">Avg. match</div>
           <div class="stat-value" id="statAvg">—</div>
           <div class="stat-sub" id="statAvgSub">quality score</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-label">Avg. margin</div>
+          <div class="stat-value" id="statMargin">—</div>
+          <div class="stat-sub" id="statMarginSub">gross margin estimate</div>
+        </div>
+        <div class="stat-card pink">
+          <div class="stat-label">Data points</div>
+          <div class="stat-value" id="statRecs">0</div>
+          <div class="stat-sub">recommendations gathered</div>
         </div>
       </div>
 
@@ -702,31 +772,154 @@
       </details>
     </div>
 
-    <!-- ================= TOOLBAR ================= -->
-    <div class="toolbar" id="toolbar" hidden>
-      <span class="result-count" id="resultCount"></span>
-      <select id="sortSelect" aria-label="Sort results">
-        <option value="score">Sort: Best match</option>
-        <option value="platform">Sort: Platform A–Z</option>
-      </select>
-      <select id="filterSelect" aria-label="Filter results">
-        <option value="all">Filter: All</option>
-        <option value="Excellent">Excellent only</option>
-        <option value="Good">Good only</option>
-        <option value="Fair">Fair only</option>
-        <option value="Poor">Poor only</option>
-      </select>
-      <button id="copyBtn" title="Copy as text">📋 Copy</button>
-      <button id="exportJson" title="Download JSON">⬇ JSON</button>
-      <button id="exportCsv" title="Download CSV">⬇ CSV</button>
-    </div>
-
     <!-- ================= RESULTS ================= -->
     <div class="results" id="results">
-      <div class="empty-state">
+
+      <div class="empty-state" id="emptyState">
         <div class="icon">🛍️</div>
-        <p>Enter a product above to see where it sells best.</p>
+        <p>Enter a product above to see where it sells best — and get a full business breakdown.</p>
       </div>
+
+      <div id="loadingState" hidden>
+        <div class="skeleton skeleton-card" style="margin-bottom:16px"></div>
+        <div class="skeleton skeleton-card" style="margin-bottom:16px"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+
+      <div id="analysisView" hidden>
+        <div class="analysis-meta">
+          <div>
+            <span class="am-label">Analysis for</span>
+            <strong id="amProduct">—</strong>
+          </div>
+          <div class="am-right">
+            <span class="am-time" id="amTime"></span>
+            <button class="link-btn" id="rerunBtn">Re-run</button>
+          </div>
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist">
+          <button class="tab active" data-tab="platforms" role="tab">📊 Platforms</button>
+          <button class="tab" data-tab="strategy" role="tab">🎯 Strategy</button>
+          <button class="tab" data-tab="economics" role="tab">🧮 Economics</button>
+          <button class="tab" data-tab="gtm" role="tab">🚀 Go-to-Market</button>
+        </div>
+
+        <!-- ---- Platforms panel ---- -->
+        <div class="tab-panel" data-panel="platforms">
+          <div class="toolbar" id="toolbar" hidden>
+            <span class="result-count" id="resultCount"></span>
+            <select id="sortSelect" aria-label="Sort results">
+              <option value="score">Sort: Best match</option>
+              <option value="platform">Sort: Platform A–Z</option>
+            </select>
+            <select id="filterSelect" aria-label="Filter results">
+              <option value="all">Filter: All</option>
+              <option value="Excellent">Excellent only</option>
+              <option value="Good">Good only</option>
+              <option value="Fair">Fair only</option>
+              <option value="Poor">Poor only</option>
+            </select>
+            <button id="copyBtn" title="Copy as text">📋 Copy</button>
+            <button id="exportJson" title="Download full JSON">⬇ JSON</button>
+            <button id="exportCsv" title="Download CSV">⬇ CSV</button>
+          </div>
+
+          <div id="platformResults"></div>
+
+          <div class="section" id="comparisonSection" style="margin-top:22px">
+            <div class="section-title">🔎 Platform comparison</div>
+            <div class="panel-card">
+              <div class="table-scroll">
+                <table class="cmp-table" id="cmpTable"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Strategy panel ---- -->
+        <div class="tab-panel" data-panel="strategy" hidden>
+          <div id="strategyContent"></div>
+        </div>
+
+        <!-- ---- Economics panel ---- -->
+        <div class="tab-panel" data-panel="economics" hidden>
+          <div class="section">
+            <div class="section-title">📐 AI unit-economics estimates (USD)</div>
+            <div id="econEstimates"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">🧮 Break-even calculator</div>
+            <div class="panel-card">
+              <div class="currency-row">
+                <label for="currencySelect">Currency</label>
+                <select id="currencySelect">
+                  <option value="USD">USD $</option>
+                  <option value="INR">INR ₹</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                </select>
+                <span style="font-weight:400">Formatting only — adjust the numbers below to match your market.</span>
+              </div>
+
+              <div class="calc-grid">
+                <div>
+                  <div class="calc-field">
+                    <div class="cf-head">
+                      <label for="calcPriceNum">Retail price / unit</label>
+                      <input type="number" id="calcPriceNum" min="1" max="1000" step="1" value="35">
+                    </div>
+                    <input type="range" id="calcPriceRange" min="1" max="1000" step="1" value="35" aria-label="Retail price">
+                  </div>
+                  <div class="calc-field">
+                    <div class="cf-head">
+                      <label for="calcCogsNum">COGS / unit</label>
+                      <input type="number" id="calcCogsNum" min="0" max="500" step="1" value="12">
+                    </div>
+                    <input type="range" id="calcCogsRange" min="0" max="500" step="1" value="12" aria-label="Cost of goods sold">
+                  </div>
+                  <div class="calc-field">
+                    <div class="cf-head">
+                      <label for="calcCacNum">CAC / customer</label>
+                      <input type="number" id="calcCacNum" min="0" max="200" step="1" value="6">
+                    </div>
+                    <input type="range" id="calcCacRange" min="0" max="200" step="1" value="6" aria-label="Customer acquisition cost">
+                  </div>
+                  <div class="calc-field">
+                    <div class="cf-head">
+                      <label for="calcFixedNum">Fixed costs (total)</label>
+                      <input type="number" id="calcFixedNum" min="0" max="10000" step="10" value="500">
+                    </div>
+                    <input type="range" id="calcFixedRange" min="0" max="10000" step="10" value="500" aria-label="Fixed costs">
+                  </div>
+                  <div class="calc-field" style="margin-bottom:0">
+                    <div class="cf-head">
+                      <label for="calcUnitsNum">Expected units sold</label>
+                      <input type="number" id="calcUnitsNum" min="0" max="2000" step="5" value="150">
+                    </div>
+                    <input type="range" id="calcUnitsRange" min="0" max="2000" step="5" value="150" aria-label="Expected units sold">
+                  </div>
+                </div>
+
+                <div>
+                  <div class="econ-out" id="calcOutputs"></div>
+                  <div style="margin-top:14px">
+                    <svg id="beChart" class="chart-svg" viewBox="0 0 620 300" role="img" aria-label="Break-even chart"></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- GTM panel ---- -->
+        <div class="tab-panel" data-panel="gtm" hidden>
+          <div id="gtmContent"></div>
+        </div>
+      </div>
+
+      <div id="errorState" hidden></div>
     </div>
 
     <!-- ================= HISTORY ================= -->
@@ -736,7 +929,7 @@
     </section>
 
     <footer>
-      Powered by Gemini API · Results are AI-generated recommendations, not financial advice.
+      Powered by Gemini API · AI-generated business recommendations, not financial advice.
     </footer>
   </div>
 
@@ -748,69 +941,282 @@
     // =========================================================================
     const DEFAULT_API_KEY = 'AQ.Ab8RN6KF2RoFMtKrTZDwFq4fay9C2Z_Y5bO5JccN4-4XOcw5fA';
     const MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-    const STORE_KEY = 'wts_stats_v1';
-    const KEY_STORE = 'wts_api_key';
+    const STORE_KEY  = 'wts_stats_v2';
+    const KEY_STORE  = 'wts_api_key';
     const THEME_STORE = 'wts_theme';
+    const LAST_KEY   = 'wts_last_analysis_v2';
+
+    const CURRENCIES = { USD: '$', INR: '₹', EUR: '€', GBP: '£' };
+    const SCORE_RANK = { Excellent: 4, Good: 3, Fair: 2, Poor: 1 };
+    const SCORE_PCT  = { excellent: 95, good: 75, fair: 50, poor: 22 };
+    const SCORE_COLOR = { excellent: '#10b981', good: '#3b82f6', fair: '#f59e0b', poor: '#ef4444' };
 
     const RESPONSE_SCHEMA = {
       type: 'object',
       properties: {
+        productSummary: { type: 'string' },
+        category: { type: 'string' },
+        fourPs: {
+          type: 'object',
+          properties: {
+            product:   { type: 'string' },
+            price:     { type: 'string' },
+            place:     { type: 'string' },
+            promotion: { type: 'string' }
+          }
+        },
+        swot: {
+          type: 'object',
+          properties: {
+            strengths:     { type: 'array', items: { type: 'string' } },
+            weaknesses:    { type: 'array', items: { type: 'string' } },
+            opportunities: { type: 'array', items: { type: 'string' } },
+            threats:       { type: 'array', items: { type: 'string' } }
+          }
+        },
+        targetSegments: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              name:             { type: 'string' },
+              demographics:     { type: 'string' },
+              needs:            { type: 'string' },
+              willingnessToPay: { type: 'string' }
+            }
+          }
+        },
+        pricing: {
+          type: 'object',
+          properties: {
+            strategy:             { type: 'string' },
+            recommendedRange:     { type: 'string' },
+            reasoning:            { type: 'string' },
+            psychologicalTactic:  { type: 'string' }
+          }
+        },
+        unitEconomics: {
+          type: 'object',
+          properties: {
+            estimatedCOGS:           { type: 'number' },
+            suggestedRetailPrice:    { type: 'number' },
+            grossMarginPct:          { type: 'number' },
+            suggestedCAC:            { type: 'number' },
+            breakEvenUnitsEstimate:  { type: 'number' }
+          }
+        },
+        kpis: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              metric: { type: 'string' },
+              target: { type: 'string' },
+              why:    { type: 'string' }
+            }
+          }
+        },
+        risks: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              risk:       { type: 'string' },
+              impact:     { type: 'string', enum: ['High', 'Medium', 'Low'] },
+              mitigation: { type: 'string' }
+            }
+          }
+        },
+        gtmPhases: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              phase:    { type: 'string' },
+              timeline: { type: 'string' },
+              actions:  { type: 'array', items: { type: 'string' } }
+            }
+          }
+        },
         recommendations: {
           type: 'array',
           items: {
             type: 'object',
             properties: {
-              platform:   { type: 'string' },
-              matchScore: { type: 'string', enum: ['Excellent', 'Good', 'Fair', 'Poor'] },
-              reason:     { type: 'string' },
-              audience:   { type: 'string' },
-              fees:       { type: 'string' },
-              bestFor:    { type: 'string' },
-              tip:        { type: 'string' }
+              platform:         { type: 'string' },
+              matchScore:       { type: 'string', enum: ['Excellent', 'Good', 'Fair', 'Poor'] },
+              estimatedFeePct:  { type: 'number' },
+              reason:           { type: 'string' },
+              audience:         { type: 'string' },
+              fees:             { type: 'string' },
+              bestFor:          { type: 'string' },
+              tip:              { type: 'string' }
             },
             required: ['platform', 'matchScore', 'reason', 'audience', 'fees', 'bestFor', 'tip']
           }
         }
       },
-      required: ['recommendations']
+      required: ['productSummary', 'recommendations']
     };
 
     // =========================================================================
     // DOM
     // =========================================================================
-    const inputEl       = document.getElementById('productInput');
-    const analyzeBtn    = document.getElementById('analyzeBtn');
-    const btnText       = document.getElementById('btnText');
-    const btnIcon       = document.getElementById('btnIcon');
-    const statusEl      = document.getElementById('status');
-    const resultsEl     = document.getElementById('results');
-    const toolbarEl     = document.getElementById('toolbar');
-    const sortSelect    = document.getElementById('sortSelect');
-    const filterSelect  = document.getElementById('filterSelect');
-    const resultCountEl = document.getElementById('resultCount');
-    const toastEl       = document.getElementById('toast');
-    const themeToggle   = document.getElementById('themeToggle');
-    const historySection= document.getElementById('historySection');
-    const historyChips  = document.getElementById('historyChips');
-    const scoreChartEl  = document.getElementById('scoreChart');
-    const platformChartEl = document.getElementById('platformChart');
-    const keyInput      = document.getElementById('keyInput');
+    const $ = id => document.getElementById(id);
+
+    const inputEl        = $('productInput');
+    const analyzeBtn     = $('analyzeBtn');
+    const btnText        = $('btnText');
+    const btnIcon        = $('btnIcon');
+    const statusEl       = $('status');
+    const emptyState     = $('emptyState');
+    const loadingState   = $('loadingState');
+    const analysisView   = $('analysisView');
+    const errorState     = $('errorState');
+    const toolbarEl      = $('toolbar');
+    const sortSelect     = $('sortSelect');
+    const filterSelect   = $('filterSelect');
+    const resultCountEl  = $('resultCount');
+    const platformResults= $('platformResults');
+    const comparisonSection = $('comparisonSection');
+    const cmpTable       = $('cmpTable');
+    const strategyContent= $('strategyContent');
+    const econEstimates  = $('econEstimates');
+    const gtmContent     = $('gtmContent');
+    const toastEl        = $('toast');
+    const themeToggle    = $('themeToggle');
+    const historySection = $('historySection');
+    const historyChips   = $('historyChips');
+    const scoreChartEl   = $('scoreChart');
+    const platformChartEl= $('platformChart');
+    const keyInput       = $('keyInput');
+    const amProduct      = $('amProduct');
+    const amTime         = $('amTime');
+    const calcOutputs    = $('calcOutputs');
+    const beChart        = $('beChart');
+    const currencySelect = $('currencySelect');
 
     // =========================================================================
     // STATE
     // =========================================================================
-    let currentResults = [];   // last successful recommendation list
-    let currentProduct = '';   // product those results belong to
+    let currentAnalysis = null;   // full normalized analysis object
+    let currentProduct  = '';
+    let currentTs       = 0;
     let busy = false;
+    let activeTab = 'platforms';
+    let tableSort = { key: 'match', dir: -1 };
+    let currency = 'USD';
+
+    const calc = { price: 35, cogs: 12, cac: 6, fixed: 500, units: 150 };
 
     const defaultStats = () => ({
       totalAnalyses: 0,
-      products: {},                       // normalized name -> count
-      platformCounts: {},                 // platform name -> count
+      products: {},
+      platformCounts: {},
       scoreCounts: { Excellent: 0, Good: 0, Fair: 0, Poor: 0 },
-      history: []                         // [{ product, ts, n }] newest first
+      marginSum: 0,
+      marginCount: 0,
+      history: []
     });
     let stats = defaultStats();
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function scoreClass(score) {
+      switch (String(score).toLowerCase()) {
+        case 'excellent': return 'excellent';
+        case 'good':      return 'good';
+        case 'fair':      return 'fair';
+        default:          return 'poor';
+      }
+    }
+
+    function normalizeScore(s) {
+      const v = String(s || '').trim().toLowerCase();
+      if (v.includes('excellent')) return 'Excellent';
+      if (v.includes('good')) return 'Good';
+      if (v.includes('poor')) return 'Poor';
+      return 'Fair';
+    }
+
+    function normalizeImpact(s) {
+      const v = String(s || '').trim().toLowerCase();
+      if (v.includes('high')) return 'High';
+      if (v.includes('low')) return 'Low';
+      return 'Medium';
+    }
+
+    function fmtMoney(n) {
+      const sym = CURRENCIES[currency] || '$';
+      const v = Math.round((Number(n) || 0) * 100) / 100;
+      return sym + v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    }
+
+    function shortNum(v) {
+      const n = Number(v) || 0;
+      if (Math.abs(n) >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (Math.abs(n) >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+      return String(Math.round(n));
+    }
+
+    function pct(n) {
+      const v = Number(n);
+      return Number.isFinite(v) ? v.toFixed(1).replace(/\.0$/, '') + '%' : '—';
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+    }
+
+    function setStatus(message, type = '') {
+      statusEl.textContent = message;
+      statusEl.className = 'status' + (type ? ' ' + type : '');
+    }
+
+    function setLoading(isLoading) {
+      busy = isLoading;
+      analyzeBtn.disabled = isLoading;
+      inputEl.disabled = isLoading;
+
+      if (isLoading) {
+        btnIcon.style.display = 'none';
+        btnText.textContent = 'Analyzing…';
+        if (!analyzeBtn.querySelector('.spinner')) {
+          const spinner = document.createElement('span');
+          spinner.className = 'spinner';
+          analyzeBtn.prepend(spinner);
+        }
+      } else {
+        const spinner = analyzeBtn.querySelector('.spinner');
+        if (spinner) spinner.remove();
+        btnIcon.style.display = '';
+        btnText.textContent = 'Analyze';
+      }
+    }
+
+    function showState(state) {
+      emptyState.hidden     = state !== 'empty';
+      loadingState.hidden   = state !== 'loading';
+      analysisView.hidden   = state !== 'analysis';
+      errorState.hidden     = state !== 'error';
+    }
+
+    function bullets(arr) {
+      const items = (arr || []).filter(Boolean);
+      if (!items.length) return '<p class="chart-empty">Not provided.</p>';
+      return '<ul>' + items.map(x => `<li>${escapeHtml(x)}</li>`).join('') + '</ul>';
+    }
 
     // =========================================================================
     // STORAGE
@@ -825,6 +1231,8 @@
         stats.products = p.products || {};
         stats.platformCounts = p.platformCounts || {};
         stats.history = Array.isArray(p.history) ? p.history : [];
+        stats.marginSum = Number(p.marginSum) || 0;
+        stats.marginCount = Number(p.marginCount) || 0;
       } catch (_) { stats = defaultStats(); }
     }
     function saveStats() {
@@ -839,31 +1247,107 @@
     // PROMPT
     // =========================================================================
     function buildPrompt(productName) {
-      return `You are an expert e-commerce strategy consultant. A user wants to know the BEST places to sell the following product:
+      return `You are a senior e-commerce strategy consultant with a full MBA toolkit (4Ps, SWOT, segmentation, pricing strategy, unit economics, GTM planning). A user wants to know the best places to sell:
 
 "${productName}"
 
-Recommend 5–7 selling platforms / channels. For EACH one, return:
-- platform (name)
-- matchScore: exactly one of "Excellent", "Good", "Fair", "Poor"
-- reason (1–2 sentences why it fits or doesn't fit this product)
-- audience (who shops there)
-- fees (typical fee structure, e.g. "10–15% commission", "No listing fee", "Subscription + fees")
-- bestFor (short phrase, e.g. "Handmade & unique items")
-- tip (one actionable tip for selling this product there)
+Return ONE JSON object with exactly this shape:
+{
+  "productSummary": "2-3 sentence executive summary of the market opportunity",
+  "category": "short category label",
+  "fourPs": {"product":"...","price":"...","place":"...","promotion":"..."},
+  "swot": {"strengths":["3-5 items"],"weaknesses":["3-5 items"],"opportunities":["3-5 items"],"threats":["3-5 items"]},
+  "targetSegments": [{"name":"...","demographics":"...","needs":"...","willingnessToPay":"..."}] (2-3 segments),
+  "pricing": {"strategy":"penetration|skimming|value-based|competitive|bundle","recommendedRange":"$X - $Y","reasoning":"...","psychologicalTactic":"..."},
+  "unitEconomics": {"estimatedCOGS":number,"suggestedRetailPrice":number,"grossMarginPct":number,"suggestedCAC":number,"breakEvenUnitsEstimate":number},
+  "kpis": [{"metric":"...","target":"...","why":"..."}] (4-5 items),
+  "risks": [{"risk":"...","impact":"High|Medium|Low","mitigation":"..."}] (3-4 items),
+  "gtmPhases": [{"phase":"Phase name","timeline":"e.g. Weeks 1-2","actions":["...","..."]}] (3-4 phases),
+  "recommendations": [{"platform":"...","matchScore":"Excellent|Good|Fair|Poor","estimatedFeePct":number,"reason":"...","audience":"...","fees":"...","bestFor":"...","tip":"..."}] (5-7 platforms)
+}
 
-Return ONLY the JSON object with a "recommendations" array. No markdown, no code fences, no commentary.`;
+Rules:
+- Every number inside "unitEconomics" must be a plain number in USD (no currency symbols, no strings).
+- "estimatedFeePct" is the approximate total marketplace fee percentage as a number from 0 to 40.
+- "grossMarginPct" is a percentage number (e.g. 62 means 62%).
+- Be specific and practical — real platform names, realistic fee ranges, concrete tactics. No generic filler.
+- Keep every text field concise (under 30 words unless noted).
+- Output ONLY the JSON object. No markdown, no code fences, no commentary.`;
     }
 
     // =========================================================================
-    // JSON EXTRACTION (robust)
+    // NORMALIZATION
     // =========================================================================
-    function normalizeScore(s) {
-      const v = String(s || '').trim().toLowerCase();
-      if (v.includes('excellent')) return 'Excellent';
-      if (v.includes('good')) return 'Good';
-      if (v.includes('poor')) return 'Poor';
-      return 'Fair';
+    function normalizeAnalysis(raw) {
+      const a = raw && typeof raw === 'object' ? raw : {};
+      const arr = v => Array.isArray(v) ? v : [];
+      const str = v => v == null ? '' : String(v);
+      const num = (v, d) => Number.isFinite(Number(v)) ? Number(v) : d;
+
+      const ue = a.unitEconomics || {};
+
+      const recommendations = arr(a.recommendations)
+        .filter(r => r && typeof r === 'object')
+        .map(r => ({
+          platform: str(r.platform) || 'Unknown',
+          matchScore: normalizeScore(r.matchScore),
+          estimatedFeePct: Number.isFinite(Number(r.estimatedFeePct))
+            ? Math.max(0, Math.min(60, Number(r.estimatedFeePct)))
+            : null,
+          reason:  str(r.reason),
+          audience: str(r.audience),
+          fees:    str(r.fees),
+          bestFor: str(r.bestFor),
+          tip:     str(r.tip)
+        }));
+
+      return {
+        productSummary: str(a.productSummary),
+        category: str(a.category),
+        fourPs: {
+          product:   str(a.fourPs?.product),
+          price:     str(a.fourPs?.price),
+          place:     str(a.fourPs?.place),
+          promotion: str(a.fourPs?.promotion)
+        },
+        swot: {
+          strengths:     arr(a.swot?.strengths).map(str),
+          weaknesses:    arr(a.swot?.weaknesses).map(str),
+          opportunities: arr(a.swot?.opportunities).map(str),
+          threats:       arr(a.swot?.threats).map(str)
+        },
+        targetSegments: arr(a.targetSegments)
+          .filter(s => s && typeof s === 'object')
+          .map(s => ({
+            name: str(s.name),
+            demographics: str(s.demographics),
+            needs: str(s.needs),
+            willingnessToPay: str(s.willingnessToPay)
+          })),
+        pricing: {
+          strategy: str(a.pricing?.strategy),
+          recommendedRange: str(a.pricing?.recommendedRange),
+          reasoning: str(a.pricing?.reasoning),
+          psychologicalTactic: str(a.pricing?.psychologicalTactic)
+        },
+        unitEconomics: {
+          estimatedCOGS: num(ue.estimatedCOGS, 0),
+          suggestedRetailPrice: num(ue.suggestedRetailPrice, 0),
+          grossMarginPct: num(ue.grossMarginPct, 0),
+          suggestedCAC: num(ue.suggestedCAC, 0),
+          breakEvenUnitsEstimate: num(ue.breakEvenUnitsEstimate, 0)
+        },
+        kpis: arr(a.kpis)
+          .filter(k => k && typeof k === 'object')
+          .map(k => ({ metric: str(k.metric), target: str(k.target), why: str(k.why) })),
+        risks: arr(a.risks)
+          .filter(r => r && typeof r === 'object')
+          .map(r => ({ risk: str(r.risk), impact: normalizeImpact(r.impact), mitigation: str(r.mitigation) })),
+        gtmPhases: arr(a.gtmPhases)
+          .filter(p => p && typeof p === 'object')
+          .map(p => ({ phase: str(p.phase), timeline: str(p.timeline), actions: arr(p.actions).map(str) })),
+        recommendations
+      };
     }
 
     function parseJsonResponse(text) {
@@ -897,19 +1381,11 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         throw new Error('JSON is missing "recommendations" array');
       }
 
-      parsed.recommendations = parsed.recommendations
-        .filter(r => r && typeof r === 'object')
-        .map(r => ({
-          platform:   String(r.platform   || 'Unknown'),
-          matchScore: normalizeScore(r.matchScore),
-          reason:     String(r.reason     || ''),
-          audience:   String(r.audience   || ''),
-          fees:       String(r.fees       || ''),
-          bestFor:    String(r.bestFor    || ''),
-          tip:        String(r.tip        || '')
-        }));
-
-      return parsed;
+      const normalized = normalizeAnalysis(parsed);
+      if (!normalized.recommendations.length) {
+        throw new Error('Model returned zero recommendations');
+      }
+      return normalized;
     }
 
     // =========================================================================
@@ -919,8 +1395,8 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
       const genConfig = {
-        temperature: 0.7,
-        maxOutputTokens: 4096,
+        temperature: 0.65,
+        maxOutputTokens: 8192,
         responseMimeType: 'application/json'
       };
       if (useSchema) genConfig.responseSchema = RESPONSE_SCHEMA;
@@ -992,9 +1468,9 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
           try {
             const { text, finishReason, raw } = await callGeminiOnce(productName, model, useSchema);
             lastRaw = raw;
-            const parsed = parseJsonResponse(text);
+            const analysis = parseJsonResponse(text);
             console.log(`[OK] ${label} · finishReason=${finishReason}`);
-            return parsed.recommendations;
+            return analysis;
           } catch (e) {
             lastRaw = e.raw || lastRaw;
             attempts.push(`${label} → ${e.message}`);
@@ -1010,75 +1486,11 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     // =========================================================================
-    // UI HELPERS
-    // =========================================================================
-    let toastTimer;
-    function toast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
-    }
-
-    function setStatus(message, type = '') {
-      statusEl.textContent = message;
-      statusEl.className = 'status' + (type ? ' ' + type : '');
-    }
-
-    function setLoading(isLoading) {
-      busy = isLoading;
-      analyzeBtn.disabled = isLoading;
-      inputEl.disabled = isLoading;
-
-      if (isLoading) {
-        btnIcon.style.display = 'none';
-        btnText.textContent = 'Analyzing…';
-        if (!analyzeBtn.querySelector('.spinner')) {
-          const spinner = document.createElement('span');
-          spinner.className = 'spinner';
-          analyzeBtn.prepend(spinner);
-        }
-      } else {
-        const spinner = analyzeBtn.querySelector('.spinner');
-        if (spinner) spinner.remove();
-        btnIcon.style.display = '';
-        btnText.textContent = 'Analyze';
-      }
-    }
-
-    function scoreClass(score) {
-      switch (String(score).toLowerCase()) {
-        case 'excellent': return 'excellent';
-        case 'good':      return 'good';
-        case 'fair':      return 'fair';
-        default:          return 'poor';
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function renderSkeletons() {
-      toolbarEl.hidden = true;
-      resultsEl.innerHTML = '';
-      for (let i = 0; i < 3; i++) {
-        const sk = document.createElement('div');
-        sk.className = 'skeleton skeleton-card';
-        resultsEl.appendChild(sk);
-      }
-    }
-
-    // =========================================================================
     // STATISTICS
     // =========================================================================
-    function recordAnalysis(product, recs) {
+    function recordAnalysis(product, analysis) {
       const key = product.trim().toLowerCase();
+      const recs = analysis.recommendations;
 
       stats.totalAnalyses += 1;
       stats.products[key] = (stats.products[key] || 0) + 1;
@@ -1088,6 +1500,12 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         const s = normalizeScore(r.matchScore);
         stats.scoreCounts[s] = (stats.scoreCounts[s] || 0) + 1;
       });
+
+      const gm = Number(analysis.unitEconomics.grossMarginPct);
+      if (Number.isFinite(gm) && gm > 0) {
+        stats.marginSum += gm;
+        stats.marginCount += 1;
+      }
 
       stats.history = stats.history.filter(h => h.product.trim().toLowerCase() !== key);
       stats.history.unshift({ product: product.trim(), ts: Date.now(), n: recs.length });
@@ -1111,21 +1529,29 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       const platformEntries = Object.entries(stats.platformCounts).sort((a, b) => b[1] - a[1]);
       const totalRecs = Object.values(stats.scoreCounts).reduce((a, b) => a + b, 0);
 
-      document.getElementById('statAnalyses').textContent = stats.totalAnalyses;
-      document.getElementById('statAnalysesSub').textContent =
+      $('statAnalyses').textContent = stats.totalAnalyses;
+      $('statAnalysesSub').textContent =
         stats.totalAnalyses === 0 ? 'no searches yet'
         : stats.totalAnalyses === 1 ? '1 search performed'
         : `${stats.totalAnalyses} searches performed`;
 
-      document.getElementById('statProducts').textContent = uniqueProducts;
-      document.getElementById('statPlatforms').textContent = platformEntries.length;
-      document.getElementById('statPlatformsSub').textContent =
+      $('statProducts').textContent = uniqueProducts;
+      $('statPlatforms').textContent = platformEntries.length;
+      $('statPlatformsSub').textContent =
         platformEntries.length ? `top: ${platformEntries[0][0]}` : 'channels discovered';
 
       const avg = avgQuality();
-      document.getElementById('statAvg').textContent = totalRecs ? avg + '%' : '—';
-      document.getElementById('statAvgSub').textContent =
-        totalRecs ? `across ${totalRecs} recommendations` : 'quality score';
+      $('statAvg').textContent = totalRecs ? avg + '%' : '—';
+      $('statAvgSub').textContent = totalRecs ? `across ${totalRecs} recommendations` : 'quality score';
+
+      $('statMargin').textContent = stats.marginCount
+        ? Math.round(stats.marginSum / stats.marginCount) + '%'
+        : '—';
+      $('statMarginSub').textContent = stats.marginCount
+        ? `from ${stats.marginCount} unit-economics model${stats.marginCount === 1 ? '' : 's'}`
+        : 'gross margin estimate';
+
+      $('statRecs').textContent = totalRecs;
 
       renderScoreChart(totalRecs);
       renderPlatformChart(platformEntries);
@@ -1197,13 +1623,11 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     // =========================================================================
-    // RESULTS RENDERING
+    // PLATFORM RESULTS
     // =========================================================================
-    const SCORE_RANK = { Excellent: 4, Good: 3, Fair: 2, Poor: 1 };
-    const SCORE_PCT  = { excellent: 95, good: 75, fair: 50, poor: 22 };
-
     function getVisibleResults() {
-      let list = currentResults.slice();
+      if (!currentAnalysis) return [];
+      let list = currentAnalysis.recommendations.slice();
       const filter = filterSelect.value;
       if (filter !== 'all') list = list.filter(r => r.matchScore === filter);
 
@@ -1215,28 +1639,31 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       return list;
     }
 
-    function renderResults() {
-      resultsEl.innerHTML = '';
-      toolbarEl.hidden = currentResults.length === 0;
+    function renderPlatforms() {
+      platformResults.innerHTML = '';
+      toolbarEl.hidden = !currentAnalysis;
 
-      if (!currentResults.length) {
-        resultsEl.innerHTML = `
+      if (!currentAnalysis || !currentAnalysis.recommendations.length) {
+        platformResults.innerHTML = `
           <div class="empty-state">
             <div class="icon">🤔</div>
             <p>No recommendations returned. Try a different product name.</p>
           </div>`;
+        comparisonSection.hidden = true;
         return;
       }
 
       const visible = getVisibleResults();
-      resultCountEl.textContent = `Showing ${visible.length} of ${currentResults.length}`;
+      resultCountEl.textContent = `Showing ${visible.length} of ${currentAnalysis.recommendations.length}`;
 
       if (!visible.length) {
-        resultsEl.innerHTML = `
+        platformResults.innerHTML = `
           <div class="empty-state">
             <div class="icon">🔍</div>
             <p>No results match this filter. Try “All”.</p>
           </div>`;
+        comparisonSection.hidden = false;
+        renderComparisonTable();
         return;
       }
 
@@ -1249,8 +1676,8 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         card.style.animationDelay = `${idx * 0.05}s`;
 
         const cls = scoreClass(rec.matchScore);
-        const pct = SCORE_PCT[cls] ?? 50;
-        const offset = CIRC * (1 - pct / 100);
+        const p = SCORE_PCT[cls] ?? 50;
+        const offset = CIRC * (1 - p / 100);
 
         card.innerHTML = `
           <div class="platform-header">
@@ -1258,7 +1685,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
               <h3>${escapeHtml(rec.platform)}</h3>
               <span class="badge ${cls}">${escapeHtml(rec.matchScore)}</span>
             </div>
-            <div class="score-ring" title="Match strength: ${pct}%">
+            <div class="score-ring" title="Match strength: ${p}%">
               <svg viewBox="0 0 60 60" aria-hidden="true">
                 <circle class="ring-bg" cx="30" cy="30" r="${R}"></circle>
                 <circle class="ring-fill ${cls}" cx="30" cy="30" r="${R}"
@@ -1266,7 +1693,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
                         stroke-dashoffset="${CIRC.toFixed(2)}"
                         data-offset="${offset.toFixed(2)}"></circle>
               </svg>
-              <span class="ring-text">${pct}%</span>
+              <span class="ring-text">${p}%</span>
             </div>
           </div>
           <p class="reason">${escapeHtml(rec.reason)}</p>
@@ -1289,42 +1716,586 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
             </div>
           </div>
         `;
-        resultsEl.appendChild(card);
+        platformResults.appendChild(card);
       });
 
-      // Animate the rings after they're in the DOM
       requestAnimationFrame(() => {
-        resultsEl.querySelectorAll('.ring-fill').forEach(el => {
+        platformResults.querySelectorAll('.ring-fill').forEach(el => {
           el.style.strokeDashoffset = el.dataset.offset;
         });
       });
-    }
 
-    function renderError(message, details, raw) {
-      toolbarEl.hidden = true;
-      resultsEl.innerHTML = '';
-      const panel = document.createElement('div');
-      panel.className = 'error-panel';
-
-      const detailsHtml = details && details.length
-        ? `<details><summary>Attempt log (${details.length} tries)</summary><pre>${escapeHtml(details.join('\n'))}</pre></details>`
-        : '';
-
-      const rawHtml = raw
-        ? `<details><summary>Show raw API response</summary><pre>${escapeHtml(raw.slice(0, 5000))}</pre></details>`
-        : '';
-
-      panel.innerHTML = `
-        <h4>⚠️ Couldn't get a valid response</h4>
-        <p>${escapeHtml(message)}</p>
-        ${detailsHtml}
-        ${rawHtml}
-      `;
-      resultsEl.appendChild(panel);
+      comparisonSection.hidden = false;
+      renderComparisonTable();
     }
 
     // =========================================================================
-    // EXPORT
+    // COMPARISON TABLE
+    // =========================================================================
+    function renderComparisonTable() {
+      if (!currentAnalysis) { cmpTable.innerHTML = ''; return; }
+
+      const list = currentAnalysis.recommendations.slice();
+      const { key, dir } = tableSort;
+
+      list.sort((a, b) => {
+        let av, bv;
+        if (key === 'platform') { av = a.platform.toLowerCase(); bv = b.platform.toLowerCase(); }
+        else if (key === 'fee') { av = a.estimatedFeePct ?? 999; bv = b.estimatedFeePct ?? 999; }
+        else { av = SCORE_RANK[a.matchScore] || 0; bv = SCORE_RANK[b.matchScore] || 0; }
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
+        return 0;
+      });
+
+      const arrow = k => tableSort.key === k ? (tableSort.dir === 1 ? '▲' : '▼') : '';
+
+      const head = `
+        <thead>
+          <tr>
+            <th data-key="platform">Platform <span class="sort-arrow">${arrow('platform')}</span></th>
+            <th data-key="match">Match <span class="sort-arrow">${arrow('match')}</span></th>
+            <th data-key="fee">Fee % <span class="sort-arrow">${arrow('fee')}</span></th>
+            <th>Audience</th>
+            <th>Best for</th>
+          </tr>
+        </thead>`;
+
+      const rows = list.map(r => {
+        const cls = scoreClass(r.matchScore);
+        const fee = r.estimatedFeePct == null ? '—' : pct(r.estimatedFeePct);
+        return `<tr>
+          <td><strong>${escapeHtml(r.platform)}</strong></td>
+          <td><span class="badge ${cls}">${escapeHtml(r.matchScore)}</span></td>
+          <td class="fee-cell">${escapeHtml(fee)}</td>
+          <td>${escapeHtml(r.audience || '—')}</td>
+          <td>${escapeHtml(r.bestFor || '—')}</td>
+        </tr>`;
+      }).join('');
+
+      cmpTable.innerHTML = head + `<tbody>${rows}</tbody>`;
+    }
+
+    cmpTable.addEventListener('click', (e) => {
+      const th = e.target.closest('th[data-key]');
+      if (!th) return;
+      const key = th.dataset.key;
+      if (tableSort.key === key) tableSort.dir *= -1;
+      else {
+        tableSort.key = key;
+        tableSort.dir = key === 'platform' ? 1 : -1;
+      }
+      renderComparisonTable();
+    });
+
+    // =========================================================================
+    // STRATEGY PANEL
+    // =========================================================================
+    function renderStrategy() {
+      strategyContent.innerHTML = '';
+      if (!currentAnalysis) return;
+
+      const a = currentAnalysis;
+      const hasAny =
+        a.productSummary || a.fourPs.product || a.swot.strengths.length ||
+        a.targetSegments.length || a.pricing.strategy;
+
+      if (!hasAny) {
+        strategyContent.innerHTML = `
+          <div class="notice">
+            The model didn't return the strategy sections this time. Re-run the analysis, or try a more
+            specific product name to get 4Ps, SWOT, segmentation and pricing.
+          </div>`;
+        return;
+      }
+
+      let html = '';
+
+      // Executive summary
+      if (a.productSummary) {
+        html += `
+          <div class="section">
+            <div class="section-title">📋 Executive summary</div>
+            <div class="panel-card exec-summary">
+              ${a.category ? `<span class="cat-chip">${escapeHtml(a.category)}</span>` : ''}
+              <p>${escapeHtml(a.productSummary)}</p>
+            </div>
+          </div>`;
+      }
+
+      // 4Ps
+      const fourPKeys = [
+        ['product', '🧩 Product', 'What you are actually selling'],
+        ['price', '💰 Price', 'Pricing approach & positioning'],
+        ['place', '📍 Place', 'Channels & distribution'],
+        ['promotion', '📣 Promotion', 'How you reach buyers']
+      ];
+      if (fourPKeys.some(([k]) => a.fourPs[k])) {
+        html += `
+          <div class="section">
+            <div class="section-title">🧠 Marketing mix — the 4Ps</div>
+            <div class="fourp-grid">
+              ${fourPKeys.map(([k, title, sub]) => `
+                <div class="fourp-card">
+                  <div class="fp-icon">${title.split(' ')[0]}</div>
+                  <h5>${escapeHtml(title.split(' ').slice(1).join(' '))}</h5>
+                  <p>${escapeHtml(a.fourPs[k] || '—')}</p>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      // SWOT
+      const swotEmpty = !a.swot.strengths.length && !a.swot.weaknesses.length &&
+                        !a.swot.opportunities.length && !a.swot.threats.length;
+      if (!swotEmpty) {
+        html += `
+          <div class="section">
+            <div class="section-title">⚔️ SWOT analysis</div>
+            <div class="swot-grid">
+              <div class="swot-card swot-s">
+                <h5>💪 Strengths</h5>
+                ${bullets(a.swot.strengths)}
+              </div>
+              <div class="swot-card swot-w">
+                <h5>⚠️ Weaknesses</h5>
+                ${bullets(a.swot.weaknesses)}
+              </div>
+              <div class="swot-card swot-o">
+                <h5>🌱 Opportunities</h5>
+                ${bullets(a.swot.opportunities)}
+              </div>
+              <div class="swot-card swot-t">
+                <h5>🌩️ Threats</h5>
+                ${bullets(a.swot.threats)}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Segments
+      if (a.targetSegments.length) {
+        html += `
+          <div class="section">
+            <div class="section-title">👥 Target segments</div>
+            <div class="seg-grid">
+              ${a.targetSegments.map(s => `
+                <div class="seg-card">
+                  <h5>${escapeHtml(s.name || 'Segment')}</h5>
+                  ${s.demographics ? `<div class="seg-row"><span class="k">Who</span><span class="v">${escapeHtml(s.demographics)}</span></div>` : ''}
+                  ${s.needs ? `<div class="seg-row"><span class="k">Needs</span><span class="v">${escapeHtml(s.needs)}</span></div>` : ''}
+                  ${s.willingnessToPay ? `<div class="seg-row"><span class="k">Will pay</span><span class="v">${escapeHtml(s.willingnessToPay)}</span></div>` : ''}
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      // Pricing
+      if (a.pricing.strategy || a.pricing.recommendedRange || a.pricing.reasoning) {
+        html += `
+          <div class="section">
+            <div class="section-title">🏷️ Pricing strategy</div>
+            <div class="panel-card pricing-card">
+              <div class="price-hero">
+                <div class="ph-label">Recommended range</div>
+                <div class="ph-value">${escapeHtml(a.pricing.recommendedRange || '—')}</div>
+                ${a.pricing.strategy ? `<span class="ph-strategy">${escapeHtml(a.pricing.strategy)}</span>` : ''}
+              </div>
+              <div class="pricing-body">
+                ${a.pricing.reasoning ? `<p>${escapeHtml(a.pricing.reasoning)}</p>` : ''}
+                ${a.pricing.psychologicalTactic ? `<div class="tactic">🧠 <strong>Psychology:</strong> ${escapeHtml(a.pricing.psychologicalTactic)}</div>` : ''}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Positioning matrix
+      html += `
+        <div class="section">
+          <div class="section-title">🗺️ Positioning matrix — fee vs. fit</div>
+          <div class="panel-card">
+            <svg id="positionChart" class="chart-svg" viewBox="0 0 620 320" role="img" aria-label="Platform positioning matrix"></svg>
+          </div>
+        </div>`;
+
+      strategyContent.innerHTML = html;
+      drawPositioning();
+    }
+
+    function drawPositioning() {
+      const el = $('positionChart');
+      if (!el || !currentAnalysis) return;
+
+      const recs = currentAnalysis.recommendations;
+      if (!recs.length) {
+        el.innerHTML = '<text x="310" y="160" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.55">No platform data</text>';
+        return;
+      }
+
+      const pts = recs.map(r => ({
+        name: r.platform,
+        x: r.estimatedFeePct == null ? 12 : r.estimatedFeePct,
+        y: SCORE_RANK[r.matchScore] || 2,
+        cls: scoreClass(r.matchScore)
+      }));
+
+      const W = 620, H = 320, L = 54, R = 20, T = 16, B = 42;
+      const pw = W - L - R, ph = H - T - B;
+      const xMax = 40;
+
+      const X = v => L + (Math.max(0, Math.min(xMax, v)) / xMax) * pw;
+      const Y = v => T + ph - ((v - 0.5) / 4) * ph;
+
+      let svg = '';
+
+      // horizontal grid + y labels
+      const yLabels = { 4: 'Excellent', 3: 'Good', 2: 'Fair', 1: 'Poor' };
+      [1, 2, 3, 4].forEach(v => {
+        svg += `<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="0.1" />`;
+        svg += `<text x="${L - 8}" y="${Y(v) + 3.5}" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity="0.6">${yLabels[v]}</text>`;
+      });
+
+      // vertical grid + x labels
+      [0, 10, 20, 30, 40].forEach(v => {
+        svg += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + ph}" stroke="currentColor" stroke-opacity="0.08" />`;
+        svg += `<text x="${X(v)}" y="${T + ph + 16}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.6">${v}%</text>`;
+      });
+
+      // axes
+      svg += `<line x1="${L}" y1="${T + ph}" x2="${W - R}" y2="${T + ph}" stroke="currentColor" stroke-opacity="0.35" />`;
+      svg += `<line x1="${L}" y1="${T}" x2="${L}" y2="${T + ph}" stroke="currentColor" stroke-opacity="0.35" />`;
+
+      // axis titles
+      svg += `<text x="${L + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="600">Total marketplace fee %</text>`;
+      svg += `<text x="${L}" y="${T - 4}" text-anchor="start" font-size="10" fill="currentColor" fill-opacity="0.65" font-weight="600">Fit score</text>`;
+
+      // points
+      pts.forEach(p => {
+        const cx = X(p.x), cy = Y(p.y);
+        const color = SCORE_COLOR[p.cls];
+        const label = p.name.length > 16 ? p.name.slice(0, 15) + '…' : p.name;
+        svg += `<circle cx="${cx}" cy="${cy}" r="9" fill="${color}" fill-opacity="0.18" />`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${color}" />`;
+        svg += `<text x="${cx}" y="${cy - 13}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">${escapeHtml(label)}</text>`;
+      });
+
+      el.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // ECONOMICS PANEL
+    // =========================================================================
+    function renderEstimates() {
+      econEstimates.innerHTML = '';
+      if (!currentAnalysis) return;
+
+      const ue = currentAnalysis.unitEconomics;
+      const has = ue.suggestedRetailPrice > 0 || ue.estimatedCOGS > 0 || ue.grossMarginPct > 0;
+
+      if (!has) {
+        econEstimates.innerHTML = `<div class="notice">No unit-economics estimate was returned. Use the calculator below with your own numbers.</div>`;
+        return;
+      }
+
+      const items = [
+        ['Retail price', ue.suggestedRetailPrice ? fmtMoney(ue.suggestedRetailPrice) : '—'],
+        ['COGS / unit', ue.estimatedCOGS ? fmtMoney(ue.estimatedCOGS) : '—'],
+        ['Gross margin', ue.grossMarginPct ? pct(ue.grossMarginPct) : '—'],
+        ['Est. CAC', ue.suggestedCAC ? fmtMoney(ue.suggestedCAC) : '—'],
+        ['Break-even units', ue.breakEvenUnitsEstimate ? shortNum(ue.breakEvenUnitsEstimate) : '—']
+      ];
+
+      econEstimates.innerHTML = `
+        <div class="econ-out">
+          ${items.map(([l, v]) => `
+            <div class="econ-item">
+              <div class="l">${l}</div>
+              <div class="v">${escapeHtml(v)}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function seedCalc() {
+      if (!currentAnalysis) return;
+      const ue = currentAnalysis.unitEconomics;
+      if (ue.suggestedRetailPrice > 0) calc.price = Math.round(ue.suggestedRetailPrice);
+      if (ue.estimatedCOGS > 0) calc.cogs = Math.round(ue.estimatedCOGS);
+      if (ue.suggestedCAC > 0) calc.cac = Math.round(ue.suggestedCAC);
+
+      // keep values within slider bounds
+      calc.price = Math.max(1, Math.min(1000, calc.price));
+      calc.cogs = Math.max(0, Math.min(500, calc.cogs));
+      calc.cac = Math.max(0, Math.min(200, calc.cac));
+
+      syncCalcInputs();
+    }
+
+    const CALC_FIELDS = [
+      { key: 'price', num: 'calcPriceNum', range: 'calcPriceRange' },
+      { key: 'cogs',  num: 'calcCogsNum',  range: 'calcCogsRange' },
+      { key: 'cac',   num: 'calcCacNum',   range: 'calcCacRange' },
+      { key: 'fixed', num: 'calcFixedNum', range: 'calcFixedRange' },
+      { key: 'units', num: 'calcUnitsNum', range: 'calcUnitsRange' }
+    ];
+
+    function syncCalcInputs() {
+      CALC_FIELDS.forEach(f => {
+        const n = $(f.num), r = $(f.range);
+        if (n) n.value = calc[f.key];
+        if (r) r.value = calc[f.key];
+      });
+      renderCalcOutputs();
+    }
+
+    function bindCalcInputs() {
+      CALC_FIELDS.forEach(f => {
+        const n = $(f.num), r = $(f.range);
+        if (n) {
+          n.addEventListener('input', () => {
+            let v = Number(n.value);
+            if (!Number.isFinite(v)) v = 0;
+            v = Math.max(Number(n.min), Math.min(Number(n.max), v));
+            calc[f.key] = v;
+            if (r) r.value = v;
+            renderCalcOutputs();
+          });
+        }
+        if (r) {
+          r.addEventListener('input', () => {
+            const v = Number(r.value);
+            calc[f.key] = v;
+            if (n) n.value = v;
+            renderCalcOutputs();
+          });
+        }
+      });
+    }
+
+    function renderCalcOutputs() {
+      const { price, cogs, cac, fixed, units } = calc;
+      const cm = price - cogs - cac;
+      const grossMargin = price > 0 ? ((price - cogs) / price) * 100 : 0;
+      const beUnits = cm > 0 ? Math.ceil(fixed / cm) : null;
+      const beRevenue = beUnits != null ? beUnits * price : null;
+      const profit = cm * units - fixed;
+
+      let healthCls = 'health-bad', healthTxt = 'Loss risk';
+      if (grossMargin >= 50) { healthCls = 'health-good'; healthTxt = 'Healthy margin'; }
+      else if (grossMargin >= 25) { healthCls = 'health-ok'; healthTxt = 'Thin margin'; }
+
+      calcOutputs.innerHTML = `
+        <div class="econ-item">
+          <div class="l">Contribution / unit</div>
+          <div class="v" style="color:${cm > 0 ? 'var(--success)' : 'var(--danger)'}">${fmtMoney(cm)}</div>
+        </div>
+        <div class="econ-item">
+          <div class="l">Gross margin</div>
+          <div class="v">${pct(grossMargin)}</div>
+        </div>
+        <div class="econ-item">
+          <div class="l">Break-even units</div>
+          <div class="v">${beUnits != null ? beUnits.toLocaleString() : '∞'}</div>
+        </div>
+        <div class="econ-item">
+          <div class="l">Break-even revenue</div>
+          <div class="v">${beRevenue != null ? fmtMoney(beRevenue) : '—'}</div>
+        </div>
+        <div class="econ-item">
+          <div class="l">Profit at ${units.toLocaleString()} units</div>
+          <div class="v" style="color:${profit >= 0 ? 'var(--success)' : 'var(--danger)'}">${fmtMoney(profit)}</div>
+        </div>
+        <div class="econ-item">
+          <div class="l">Margin health</div>
+          <div class="v" style="margin-top:2px"><span class="health-badge ${healthCls}">${healthTxt}</span></div>
+        </div>
+      `;
+
+      drawBreakEven();
+    }
+
+    function drawBreakEven() {
+      if (!beChart) return;
+      const { price, cogs, cac, fixed, units } = calc;
+      const cm = price - cogs - cac;
+
+      if (cm <= 0) {
+        beChart.innerHTML = `
+          <rect x="0" y="0" width="620" height="300" fill="none"/>
+          <text x="310" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#ef4444">
+            Contribution margin is ${fmtMoney(cm)} per unit
+          </text>
+          <text x="310" y="164" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.6">
+            Every sale loses money. Raise the price or cut COGS / CAC.
+          </text>`;
+        return;
+      }
+
+      const beUnits = Math.ceil(fixed / cm);
+      const maxUnits = Math.max(
+        Math.ceil((Math.max(units * 1.25, beUnits * 1.7, 20)) / 10) * 10,
+        10
+      );
+
+      const W = 620, H = 300, L = 58, R = 16, T = 22, B = 38;
+      const pw = W - L - R, ph = H - T - B;
+
+      const revAt = u => price * u;
+      const costAt = u => fixed + (cogs + cac) * u;
+
+      const maxY = Math.max(revAt(maxUnits), costAt(maxUnits), 1) * 1.08;
+      const X = u => L + (u / maxUnits) * pw;
+      const Y = v => T + ph - (v / maxY) * ph;
+
+      let svg = '';
+
+      // horizontal grid
+      for (let i = 0; i <= 4; i++) {
+        const v = (maxY * i) / 4;
+        svg += `<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="0.09" />`;
+        svg += `<text x="${L - 8}" y="${Y(v) + 3.5}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.55">${shortNum(v)}</text>`;
+      }
+
+      // vertical grid (units)
+      for (let i = 0; i <= 4; i++) {
+        const u = (maxUnits * i) / 4;
+        svg += `<line x1="${X(u)}" y1="${T}" x2="${X(u)}" y2="${T + ph}" stroke="currentColor" stroke-opacity="0.06" />`;
+        svg += `<text x="${X(u)}" y="${T + ph + 15}" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity="0.55">${shortNum(u)}</text>`;
+      }
+
+      // axes
+      svg += `<line x1="${L}" y1="${T + ph}" x2="${W - R}" y2="${T + ph}" stroke="currentColor" stroke-opacity="0.35" />`;
+      svg += `<line x1="${L}" y1="${T}" x2="${L}" y2="${T + ph}" stroke="currentColor" stroke-opacity="0.35" />`;
+
+      // revenue line
+      svg += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(maxUnits)}" y2="${Y(revAt(maxUnits))}"
+                   stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" />`;
+      // cost line
+      svg += `<line x1="${X(0)}" y1="${Y(fixed)}" x2="${X(maxUnits)}" y2="${Y(costAt(maxUnits))}"
+                   stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />`;
+
+      // break-even marker
+      if (beUnits <= maxUnits) {
+        const bx = X(beUnits), by = Y(revAt(beUnits));
+        svg += `<line x1="${bx}" y1="${T + ph}" x2="${bx}" y2="${by}" stroke="#10b981" stroke-dasharray="3 3" stroke-opacity="0.6" />`;
+        svg += `<circle cx="${bx}" cy="${by}" r="5" fill="#10b981" stroke="var(--card)" stroke-width="2" />`;
+        svg += `<text x="${bx}" y="${by - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#10b981">Break-even ${beUnits.toLocaleString()} u</text>`;
+      }
+
+      // expected volume marker
+      if (units <= maxUnits && units > 0) {
+        const ux = X(units);
+        svg += `<line x1="${ux}" y1="${T + ph}" x2="${ux}" y2="${Y(revAt(units))}" stroke="currentColor" stroke-dasharray="2 4" stroke-opacity="0.4" />`;
+        svg += `<circle cx="${ux}" cy="${Y(revAt(units))}" r="3.5" fill="#3b82f6" />`;
+      }
+
+      // legend
+      svg += `<line x1="${W - 178}" y1="${T + 6}" x2="${W - 158}" y2="${T + 6}" stroke="#3b82f6" stroke-width="2.5" />`;
+      svg += `<text x="${W - 152}" y="${T + 9.5}" font-size="10" fill="currentColor" fill-opacity="0.7">Revenue</text>`;
+      svg += `<line x1="${W - 96}" y1="${T + 6}" x2="${W - 76}" y2="${T + 6}" stroke="#f59e0b" stroke-width="2.5" />`;
+      svg += `<text x="${W - 70}" y="${T + 9.5}" font-size="10" fill="currentColor" fill-opacity="0.7">Total cost</text>`;
+
+      // axis titles
+      svg += `<text x="${L + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.6" font-weight="600">Units sold</text>`;
+      svg += `<text x="${L}" y="${T - 8}" text-anchor="start" font-size="10" fill="currentColor" fill-opacity="0.6" font-weight="600">Money (${CURRENCIES[currency] || '$'})</text>`;
+
+      beChart.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // GTM PANEL
+    // =========================================================================
+    function renderGtm() {
+      gtmContent.innerHTML = '';
+      if (!currentAnalysis) return;
+
+      const a = currentAnalysis;
+      const hasAny = a.gtmPhases.length || a.kpis.length || a.risks.length;
+
+      if (!hasAny) {
+        gtmContent.innerHTML = `
+          <div class="notice">No go-to-market plan was returned this time. Re-run the analysis to try again.</div>`;
+        return;
+      }
+
+      let html = '';
+
+      if (a.gtmPhases.length) {
+        html += `
+          <div class="section">
+            <div class="section-title">🚀 Launch roadmap</div>
+            <div class="panel-card">
+              <div class="gtm-list">
+                ${a.gtmPhases.map((p, i) => `
+                  <div class="gtm-item">
+                    <div class="gtm-dot">${i + 1}</div>
+                    <h5>${escapeHtml(p.phase || 'Phase ' + (i + 1))}</h5>
+                    ${p.timeline ? `<div class="gtm-time">${escapeHtml(p.timeline)}</div>` : ''}
+                    ${p.actions.length ? `<ul>${p.actions.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (a.kpis.length) {
+        html += `
+          <div class="section">
+            <div class="section-title">📈 KPIs to track</div>
+            <div class="kpi-grid">
+              ${a.kpis.map(k => `
+                <div class="kpi-card">
+                  <div class="m">${escapeHtml(k.metric || 'Metric')}</div>
+                  <div class="t">${escapeHtml(k.target || '—')}</div>
+                  <div class="w">${escapeHtml(k.why || '')}</div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (a.risks.length) {
+        html += `
+          <div class="section">
+            <div class="section-title">🛡️ Risk register</div>
+            <div class="risk-list">
+              ${a.risks.map(r => {
+                const imp = (r.impact || 'Medium').toLowerCase();
+                return `
+                  <div class="risk-item ${imp}">
+                    <div class="risk-head">
+                      <h5>${escapeHtml(r.risk || 'Risk')}</h5>
+                      <span class="impact-badge impact-${imp}">${escapeHtml(r.impact || 'Medium')} impact</span>
+                    </div>
+                    <div class="risk-mitigation"><strong>Mitigation:</strong> ${escapeHtml(r.mitigation || '—')}</div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      gtmContent.innerHTML = html;
+    }
+
+    // =========================================================================
+    // TABS
+    // =========================================================================
+    function switchTab(name) {
+      activeTab = name;
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === name);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.hidden = p.dataset.panel !== name;
+      });
+    }
+
+    $('tabs').addEventListener('click', (e) => {
+      const t = e.target.closest('.tab');
+      if (!t) return;
+      switchTab(t.dataset.tab);
+    });
+
+    // =========================================================================
+    // EXPORT / COPY
     // =========================================================================
     function download(filename, content, type) {
       const blob = new Blob([content], { type });
@@ -1343,9 +2314,72 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     }
 
     function buildTextSummary() {
-      const lines = [`Where to sell: ${currentProduct}`, `Generated: ${new Date().toLocaleString()}`, ''];
+      if (!currentAnalysis) return '';
+      const a = currentAnalysis;
+      const lines = [
+        `WHERE TO SELL: ${currentProduct}`,
+        `Generated: ${new Date(currentTs).toLocaleString()}`,
+        ''
+      ];
+
+      if (a.productSummary) {
+        lines.push('EXECUTIVE SUMMARY');
+        lines.push(a.productSummary, '');
+      }
+
+      if (a.fourPs.product || a.fourPs.price) {
+        lines.push('4Ps');
+        if (a.fourPs.product)   lines.push(`  Product:   ${a.fourPs.product}`);
+        if (a.fourPs.price)     lines.push(`  Price:     ${a.fourPs.price}`);
+        if (a.fourPs.place)     lines.push(`  Place:     ${a.fourPs.place}`);
+        if (a.fourPs.promotion) lines.push(`  Promotion: ${a.fourPs.promotion}`);
+        lines.push('');
+      }
+
+      const swotAny = a.swot.strengths.length || a.swot.weaknesses.length ||
+                      a.swot.opportunities.length || a.swot.threats.length;
+      if (swotAny) {
+        lines.push('SWOT');
+        ['strengths', 'weaknesses', 'opportunities', 'threats'].forEach(k => {
+          if (a.swot[k].length) {
+            lines.push(`  ${k[0].toUpperCase() + k.slice(1)}:`);
+            a.swot[k].forEach(x => lines.push(`    - ${x}`));
+          }
+        });
+        lines.push('');
+      }
+
+      if (a.targetSegments.length) {
+        lines.push('TARGET SEGMENTS');
+        a.targetSegments.forEach(s => {
+          lines.push(`  - ${s.name}: ${s.demographics} | Needs: ${s.needs} | Pays: ${s.willingnessToPay}`);
+        });
+        lines.push('');
+      }
+
+      if (a.pricing.strategy || a.pricing.recommendedRange) {
+        lines.push('PRICING');
+        lines.push(`  Strategy: ${a.pricing.strategy}`);
+        lines.push(`  Range:    ${a.pricing.recommendedRange}`);
+        if (a.pricing.reasoning) lines.push(`  Why:      ${a.pricing.reasoning}`);
+        if (a.pricing.psychologicalTactic) lines.push(`  Tactic:   ${a.pricing.psychologicalTactic}`);
+        lines.push('');
+      }
+
+      const ue = a.unitEconomics;
+      if (ue.suggestedRetailPrice || ue.estimatedCOGS) {
+        lines.push('UNIT ECONOMICS (USD)');
+        lines.push(`  Retail price:     ${ue.suggestedRetailPrice}`);
+        lines.push(`  COGS / unit:      ${ue.estimatedCOGS}`);
+        lines.push(`  Gross margin:     ${ue.grossMarginPct}%`);
+        lines.push(`  Est. CAC:         ${ue.suggestedCAC}`);
+        lines.push(`  Break-even units: ${ue.breakEvenUnitsEstimate}`);
+        lines.push('');
+      }
+
+      lines.push('PLATFORMS');
       getVisibleResults().forEach((r, i) => {
-        lines.push(`${i + 1}. ${r.platform} — ${r.matchScore}`);
+        lines.push(`${i + 1}. ${r.platform} — ${r.matchScore}${r.estimatedFeePct != null ? ` (~${r.estimatedFeePct}% fees)` : ''}`);
         if (r.reason) lines.push(`   ${r.reason}`);
         if (r.audience) lines.push(`   Audience: ${r.audience}`);
         if (r.fees) lines.push(`   Fees: ${r.fees}`);
@@ -1353,36 +2387,37 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
         if (r.tip) lines.push(`   Tip: ${r.tip}`);
         lines.push('');
       });
+
+      if (a.gtmPhases.length) {
+        lines.push('GO-TO-MARKET');
+        a.gtmPhases.forEach(p => {
+          lines.push(`  ${p.phase} (${p.timeline})`);
+          p.actions.forEach(x => lines.push(`    - ${x}`));
+        });
+        lines.push('');
+      }
+
+      if (a.kpis.length) {
+        lines.push('KPIs');
+        a.kpis.forEach(k => lines.push(`  - ${k.metric}: ${k.target} (${k.why})`));
+        lines.push('');
+      }
+
+      if (a.risks.length) {
+        lines.push('RISKS');
+        a.risks.forEach(r => lines.push(`  - [${r.impact}] ${r.risk} → ${r.mitigation}`));
+      }
+
       return lines.join('\n');
     }
 
-    function exportJson() {
-      const data = {
-        product: currentProduct,
-        generatedAt: new Date().toISOString(),
-        recommendations: getVisibleResults()
-      };
-      download(`${safeFilename(currentProduct)}.json`, JSON.stringify(data, null, 2), 'application/json');
-      toast('JSON downloaded');
-    }
-
-    function exportCsv() {
-      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-      const rows = [['Platform', 'Match', 'Reason', 'Audience', 'Fees', 'BestFor', 'Tip'].map(q).join(',')];
-      getVisibleResults().forEach(r => {
-        rows.push([r.platform, r.matchScore, r.reason, r.audience, r.fees, r.bestFor, r.tip].map(q).join(','));
-      });
-      download(`${safeFilename(currentProduct)}.csv`, rows.join('\r\n'), 'text/csv;charset=utf-8');
-      toast('CSV downloaded');
-    }
-
     async function copySummary() {
+      if (!currentAnalysis) return;
       const text = buildTextSummary();
       try {
         await navigator.clipboard.writeText(text);
         toast('Copied to clipboard');
       } catch (_) {
-        // Fallback for insecure contexts
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -1395,9 +2430,96 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       }
     }
 
+    function exportJson() {
+      if (!currentAnalysis) return;
+      const data = {
+        product: currentProduct,
+        generatedAt: new Date(currentTs).toISOString(),
+        analysis: currentAnalysis
+      };
+      download(`${safeFilename(currentProduct)}-analysis.json`, JSON.stringify(data, null, 2), 'application/json');
+      toast('Full analysis downloaded');
+    }
+
+    function exportCsv() {
+      if (!currentAnalysis) return;
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const rows = [['Platform', 'Match', 'EstimatedFeePct', 'Reason', 'Audience', 'Fees', 'BestFor', 'Tip'].map(q).join(',')];
+      getVisibleResults().forEach(r => {
+        rows.push([r.platform, r.matchScore, r.estimatedFeePct ?? '', r.reason, r.audience, r.fees, r.bestFor, r.tip].map(q).join(','));
+      });
+      download(`${safeFilename(currentProduct)}-platforms.csv`, rows.join('\r\n'), 'text/csv;charset=utf-8');
+      toast('CSV downloaded');
+    }
+
     // =========================================================================
-    // MAIN HANDLER
+    // ANALYSIS FLOW
     // =========================================================================
+    function renderAnalysis() {
+      if (!currentAnalysis) return;
+
+      amProduct.textContent = currentProduct;
+      amTime.textContent = currentTs ? new Date(currentTs).toLocaleString() : '';
+
+      showState('analysis');
+      switchTab(activeTab || 'platforms');
+
+      renderPlatforms();
+      renderStrategy();
+      renderEstimates();
+      seedCalc();
+      renderGtm();
+    }
+
+    function renderError(message, details, raw) {
+      showState('error');
+      const panel = document.createElement('div');
+      panel.className = 'error-panel';
+
+      const detailsHtml = details && details.length
+        ? `<details><summary>Attempt log (${details.length} tries)</summary><pre>${escapeHtml(details.join('\n'))}</pre></details>`
+        : '';
+
+      const rawHtml = raw
+        ? `<details><summary>Show raw API response</summary><pre>${escapeHtml(raw.slice(0, 5000))}</pre></details>`
+        : '';
+
+      panel.innerHTML = `
+        <h4>⚠️ Couldn't get a valid response</h4>
+        <p>${escapeHtml(message)}</p>
+        ${detailsHtml}
+        ${rawHtml}
+      `;
+      errorState.innerHTML = '';
+      errorState.appendChild(panel);
+    }
+
+    function persistAnalysis() {
+      try {
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          product: currentProduct,
+          ts: currentTs,
+          analysis: currentAnalysis
+        }));
+      } catch (_) {}
+    }
+
+    function restoreAnalysis() {
+      try {
+        const raw = localStorage.getItem(LAST_KEY);
+        if (!raw) return false;
+        const p = JSON.parse(raw);
+        if (!p || !p.analysis || !Array.isArray(p.analysis.recommendations) || !p.analysis.recommendations.length) return false;
+        currentProduct = p.product || '';
+        currentTs = p.ts || Date.now();
+        currentAnalysis = normalizeAnalysis(p.analysis);
+        if (!currentAnalysis.recommendations.length) return false;
+        inputEl.value = currentProduct;
+        renderAnalysis();
+        return true;
+      } catch (_) { return false; }
+    }
+
     async function handleAnalyze() {
       if (busy) return;
 
@@ -1409,26 +2531,32 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       }
 
       setLoading(true);
-      setStatus('Asking Gemini where this sells best…', 'loading');
-      renderSkeletons();
+      setStatus('Building your business brief… this can take a few seconds.', 'loading');
+      showState('loading');
+      activeTab = 'platforms';
 
       try {
-        const recommendations = await callGemini(productName);
+        const analysis = await callGemini(productName);
 
-        currentResults = recommendations;
+        currentAnalysis = analysis;
         currentProduct = productName;
+        currentTs = Date.now();
+
         filterSelect.value = 'all';
         sortSelect.value = 'score';
+        tableSort = { key: 'match', dir: -1 };
 
-        recordAnalysis(productName, recommendations);
+        recordAnalysis(productName, analysis);
         renderDashboard();
         renderHistory();
-        renderResults();
+        persistAnalysis();
+        renderAnalysis();
 
-        setStatus(`Found ${recommendations.length} selling channels for “${productName}”.`, 'success');
+        const n = analysis.recommendations.length;
+        setStatus(`Done — ${n} selling channels + full strategy brief for “${productName}”.`, 'success');
       } catch (err) {
         console.error('Gemini failed:', err);
-        currentResults = [];
+        currentAnalysis = null;
         renderError(
           err.message || 'Something went wrong. Please try again.',
           err.details || [],
@@ -1470,7 +2598,6 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       }
     });
 
-    // Ctrl/Cmd + Enter anywhere
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
@@ -1482,22 +2609,26 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
     });
 
-    sortSelect.addEventListener('change', renderResults);
-    filterSelect.addEventListener('change', renderResults);
+    sortSelect.addEventListener('change', renderPlatforms);
+    filterSelect.addEventListener('change', renderPlatforms);
 
-    document.getElementById('copyBtn').addEventListener('click', copySummary);
-    document.getElementById('exportJson').addEventListener('click', exportJson);
-    document.getElementById('exportCsv').addEventListener('click', exportCsv);
+    $('copyBtn').addEventListener('click', copySummary);
+    $('exportJson').addEventListener('click', exportJson);
+    $('exportCsv').addEventListener('click', exportCsv);
 
-    // Sample chips
-    document.getElementById('sampleChips').addEventListener('click', (e) => {
+    $('rerunBtn').addEventListener('click', () => {
+      if (!currentProduct || busy) return;
+      inputEl.value = currentProduct;
+      handleAnalyze();
+    });
+
+    $('sampleChips').addEventListener('click', (e) => {
       const chip = e.target.closest('[data-sample]');
       if (!chip || busy) return;
       inputEl.value = chip.dataset.sample;
       handleAnalyze();
     });
 
-    // History chips
     historyChips.addEventListener('click', (e) => {
       const chip = e.target.closest('[data-history]');
       if (!chip || busy) return;
@@ -1505,8 +2636,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       handleAnalyze();
     });
 
-    // Reset stats
-    document.getElementById('resetStats').addEventListener('click', () => {
+    $('resetStats').addEventListener('click', () => {
       if (!confirm('Reset all statistics and search history? This cannot be undone.')) return;
       stats = defaultStats();
       saveStats();
@@ -1515,8 +2645,7 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       toast('Statistics reset');
     });
 
-    // API key settings
-    document.getElementById('saveKey').addEventListener('click', () => {
+    $('saveKey').addEventListener('click', () => {
       const v = keyInput.value.trim();
       if (!v) { toast('Enter a key first'); return; }
       try { localStorage.setItem(KEY_STORE, v); } catch (_) {}
@@ -1524,10 +2653,16 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
       toast('API key saved locally');
     });
 
-    document.getElementById('resetKey').addEventListener('click', () => {
+    $('resetKey').addEventListener('click', () => {
       try { localStorage.removeItem(KEY_STORE); } catch (_) {}
       keyInput.value = '';
       toast('Reverted to default key');
+    });
+
+    currencySelect.addEventListener('change', () => {
+      currency = currencySelect.value;
+      renderEstimates();
+      renderCalcOutputs();
     });
 
     // =========================================================================
@@ -1537,7 +2672,16 @@ Return ONLY the JSON object with a "recommendations" array. No markdown, no code
     loadStats();
     renderDashboard();
     renderHistory();
-    window.addEventListener('load', () => inputEl.focus());
+    bindCalcInputs();
+    syncCalcInputs();
+
+    if (!restoreAnalysis()) {
+      showState('empty');
+    }
+
+    window.addEventListener('load', () => {
+      if (!currentAnalysis) inputEl.focus();
+    });
   </script>
 </body>
 </html>
